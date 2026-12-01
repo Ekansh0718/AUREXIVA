@@ -21,7 +21,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           value={value}
           onChange={onChange}
           className={cn(
-            'flex w-full border border-border-custom bg-white py-2.5 pl-10 pr-10 text-body transition-all duration-300 placeholder:text-secondary/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10 rounded-sm',
+            'flex w-full border border-primary/20 bg-card py-3 pl-11 pr-10 text-[15px] transition-all duration-300 placeholder:text-secondary/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-sun rounded-full',
             className
           )}
           {...props}

@@ -24,7 +24,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
       )}
       {...props}
     >
-      <h2 className="text-h2 font-medium tracking-tight text-primary leading-tight">
+      <h2 className="text-h2 font-extrabold tracking-tighter text-primary">
         {title}
       </h2>
       {subtitle && (

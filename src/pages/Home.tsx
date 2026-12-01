@@ -1,24 +1,42 @@
-import React, { useState } from 'react'
+import React, { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { 
-  Truck, 
-  ShieldCheck, 
-  RotateCcw, 
-  Headset, 
-  Star, 
-  ArrowRight, 
-  ChevronLeft, 
-  ChevronRight 
+import {
+  Truck,
+  ShieldCheck,
+  RotateCcw,
+  Headset,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
 } from 'lucide-react'
 import { Container } from '@/components/common/Container'
+import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { CategoryCard } from '@/components/category/CategoryCard'
 import { ProductCard } from '@/components/product/ProductCard'
-import { PrimaryButton, SecondaryButton } from '@/components/ui/Button'
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton'
 import { useCategories, useBestSellers } from '@/hooks/useCatalog'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { fadeIn, fadeUp, staggerContainer } from '@/utils/animations'
+import { fadeUp, staggerContainer } from '@/utils/animations'
+import { cn } from '@/utils/cn'
+
+const MARQUEE_ITEMS = [
+  'Footwear',
+  'Clothing',
+  'Electronics',
+  'Free shipping over ₹800',
+  'Secure checkout',
+  '5-day returns',
+]
+
+const TRUST_ITEMS = [
+  { icon: Truck, title: 'Free Shipping', text: 'On orders over ₹800', tone: 'bg-sky' },
+  { icon: ShieldCheck, title: 'Secure Payments', text: '100% protected', tone: 'bg-sun' },
+  { icon: RotateCcw, title: 'Easy Returns', text: '5-day return policy', tone: 'bg-blush' },
+  { icon: Headset, title: '24/7 Support', text: "We're here to help", tone: 'bg-mint' },
+]
 
 export const Home: React.FC = () => {
   usePageMeta(
@@ -26,218 +44,51 @@ export const Home: React.FC = () => {
     'Shop handcrafted luxury footwear, organic clothing, and premium electronics at Aurexiva. Secure checkout, fast dispatch, easy returns.'
   )
 
-  const [activeSlide, setActiveSlide] = useState(0)
-
-  // Carousel slider state for Best Sellers (mock scrolling / offset)
-  const [scrollIndex, setScrollIndex] = useState(0)
-
+  const sliderRef = useRef<HTMLDivElement>(null)
   const { data: categories = [], isLoading: isLoadingCategories } = useCategories()
   const { data: bestSellers = [], isLoading: isLoadingBestSellers } = useBestSellers()
 
-  const handlePrevClick = () => {
-    setScrollIndex((prev) => Math.max(0, prev - 1))
-  }
-
-  const handleNextClick = () => {
-    setScrollIndex((prev) => Math.min(bestSellers.length - 3, prev + 1)) // Mock bounds
+  const scrollSlider = (direction: 1 | -1) => {
+    const el = sliderRef.current
+    if (!el) return
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: 'smooth' })
   }
 
   return (
-    <div className="flex flex-col bg-background">
-      {/* 2. Hero Section (Height: calc(100vh - 68px)) */}
-      <section className="relative w-full bg-white border-b border-border-custom overflow-hidden lg:h-[calc(100vh-68px)] flex items-center py-8 lg:py-0">
-        <Container className="h-full flex items-center">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center h-full w-full">
-            {/* Left Column */}
-            <motion.div
-              variants={staggerContainer(0.08, 0.1)}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-col items-start text-left max-w-xl gap-4 xl:gap-6 z-10"
-            >
-              <motion.span
-                variants={fadeIn}
-                className="text-[12px] font-semibold uppercase tracking-[0.32em] text-accent select-none"
-              >
-                Now Open
-              </motion.span>
-              <motion.h1
-                variants={fadeUp}
-                className="text-[44px] sm:text-[52px] xl:text-[64px] font-bold tracking-tight text-primary leading-[1.05] font-sans"
-              >
-                Everything You Need.
-                <br />
-                All in One Place.
-              </motion.h1>
-              <motion.p
-                variants={fadeUp}
-                className="text-[16px] sm:text-[18px] xl:text-[20px] font-normal text-secondary leading-[1.6] xl:leading-[1.75] max-w-lg"
-              >
-                Discover premium quality products across footwear, clothing & electronics – curated for your lifestyle.
-              </motion.p>
-              
-              {/* CTAs */}
-              <motion.div variants={fadeUp} className="flex flex-wrap gap-4 mt-1">
-                <Link to="/products">
-                  <PrimaryButton size="lg" className="shadow-sm">
-                    Shop Now <span className="ml-2">→</span>
-                  </PrimaryButton>
-                </Link>
-                <Link to="/products?category=clothing">
-                  <SecondaryButton size="lg">
-                    Explore Collections
-                  </SecondaryButton>
-                </Link>
-              </motion.div>
+    <div className="flex flex-col overflow-x-clip bg-background">
+      {/* Hero: product carousel, stage colour follows the active product */}
+      <HeroCarousel />
 
-              {/* Trust Panel */}
-              <motion.div
-                variants={fadeUp}
-                className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 select-none text-xs font-semibold text-secondary"
-              >
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-primary" /> Secure Checkout
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Truck className="h-4 w-4 text-primary" /> Fast Dispatch
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Star className="h-4 w-4 text-primary" /> Premium Quality
-                </span>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Column: Editorial Image & Floating Details Card */}
-            <div className="relative w-full h-[400px] sm:h-[500px] lg:h-full flex items-center justify-center lg:justify-end py-4 lg:py-6">
-              <div className="relative w-full lg:w-[92%] h-full max-h-[620px] rounded-premium overflow-hidden border border-border-custom shadow-[0_4px_30px_rgba(0,0,0,0.01)] bg-[#F5F5F3]">
-                {/* Hero Editorial Image */}
-                <img
-                  src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=1200&auto=format&fit=crop"
-                  alt="Editorial Hero Model"
-                  className="w-full h-full object-cover object-top"
-                />
-
-                {/* Floating Information Card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute bottom-8 right-8 bg-white/95 backdrop-blur-[4px] p-4 pr-6 flex items-center gap-4 rounded-premium shadow-[0_10px_30px_rgba(0,0,0,0.04)] border border-white/50 max-w-xs sm:max-w-sm select-none"
-                >
-                  <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white">
-                    <Star className="h-4.5 w-4.5 fill-current" />
-                  </div>
-                  <div className="flex flex-col text-left flex-1 min-w-0">
-                    <span className="text-xs font-semibold text-primary uppercase tracking-wide">
-                      New Arrivals
-                    </span>
-                    <span className="text-[13px] text-secondary font-medium mt-0.5 truncate">
-                      Shop the latest drop
-                    </span>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-primary shrink-0" />
-                </motion.div>
-
-                {/* Carousel Indicators */}
-                <div className="absolute bottom-8 left-8 flex gap-2 select-none z-20">
-                  <button
-                    onClick={() => setActiveSlide(0)}
-                    className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
-                      activeSlide === 0 ? 'bg-primary scale-110' : 'bg-white hover:bg-white/80'
-                    }`}
-                    aria-label="Slide 1"
-                  />
-                  <button
-                    onClick={() => setActiveSlide(1)}
-                    className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
-                      activeSlide === 1 ? 'bg-primary scale-110' : 'bg-white hover:bg-white/80'
-                    }`}
-                    aria-label="Slide 2"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
+      {/* Marquee strip */}
+      <section className="relative overflow-hidden bg-primary py-5 -rotate-1 my-6 scale-x-[1.03]" aria-hidden>
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span key={i} className="flex items-center gap-10 font-display text-[28px] font-extrabold uppercase tracking-tight text-white">
+              {item}
+              <Sparkles className="h-6 w-6 text-sun" />
+            </span>
+          ))}
+        </div>
       </section>
 
-      {/* 3. Trust Bar (4 columns, Section Padding: 100px) */}
-      <section className="py-[100px] border-b border-border-custom bg-white">
+      {/* Shop by category */}
+      <section className="py-[90px]">
         <Container>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 text-left">
-            {/* Box 1 */}
-            <div className="flex gap-4 items-start pr-4 border-r-0 lg:border-r border-border-custom last:border-r-0">
-              <Truck className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-              <div className="flex flex-col">
-                <span className="text-[16px] font-semibold text-primary uppercase tracking-wider">
-                  Free Shipping
-                </span>
-                <span className="text-[14px] text-secondary font-medium mt-1">
-                  On orders over ₹800
-                </span>
-              </div>
-            </div>
-
-            {/* Box 2 */}
-            <div className="flex gap-4 items-start pr-4 border-r-0 lg:border-r border-border-custom last:border-r-0">
-              <ShieldCheck className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-              <div className="flex flex-col">
-                <span className="text-[16px] font-semibold text-primary uppercase tracking-wider">
-                  Secure Payments
-                </span>
-                <span className="text-[14px] text-secondary font-medium mt-1">
-                  100% protected
-                </span>
-              </div>
-            </div>
-
-            {/* Box 3 */}
-            <div className="flex gap-4 items-start pr-4 border-r-0 lg:border-r border-border-custom last:border-r-0">
-              <RotateCcw className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-              <div className="flex flex-col">
-                <span className="text-[16px] font-semibold text-primary uppercase tracking-wider">
-                  Easy Returns
-                </span>
-                <span className="text-[14px] text-secondary font-medium mt-1">
-                  5-day return policy
-                </span>
-              </div>
-            </div>
-
-            {/* Box 4 */}
-            <div className="flex gap-4 items-start pr-4 last:border-r-0">
-              <Headset className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-              <div className="flex flex-col">
-                <span className="text-[16px] font-semibold text-primary uppercase tracking-wider">
-                  24/7 Support
-                </span>
-                <span className="text-[14px] text-secondary font-medium mt-1">
-                  We're here to help
-                </span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 4. Shop by Category (Section Padding: 100px, Grid Gap: 32px) */}
-      <section className="py-[100px] bg-background">
-        <Container>
-          <div className="flex items-center justify-between gap-4 mb-10">
-            <h2 className="text-[42px] font-bold text-primary tracking-tight">
-              Shop by Category
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="max-w-xl text-[40px] font-extrabold leading-[1.02] text-primary sm:text-[56px]">
+              Shop by category
             </h2>
             <Link
               to="/products"
-              className="text-[14px] font-semibold uppercase tracking-wider text-primary hover:text-accent flex items-center gap-1.5 transition-colors duration-200"
+              className="inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2.5 text-[14px] font-bold text-primary hover:bg-primary hover:text-white"
             >
-              View all categories <span className="text-lg">→</span>
+              View all <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
           {isLoadingCategories ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-[32px]">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {[...Array(3)].map((_, i) => (
-                <LoadingSkeleton key={i} className="aspect-[4/3] w-full rounded-premium" />
+                <LoadingSkeleton key={i} className="aspect-[4/5] w-full rounded-premium" />
               ))}
             </div>
           ) : (
@@ -246,7 +97,7 @@ export const Home: React.FC = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '-100px' }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-[32px]"
+              className="grid grid-cols-1 gap-6 md:grid-cols-3"
             >
               {categories.map((category) => (
                 <motion.div key={category.id} variants={fadeUp}>
@@ -258,115 +109,113 @@ export const Home: React.FC = () => {
         </Container>
       </section>
 
-      {/* 5. Best Sellers (5 Column Grid, Product Gap: 28px, Carousel Buttons) */}
-      <section className="py-[100px] bg-white border-t border-b border-border-custom relative overflow-hidden">
-        <Container className="relative">
-          <div className="flex items-center justify-between gap-4 mb-10">
-            <h2 className="text-[42px] font-bold text-primary tracking-tight">
-              Best Sellers
+      {/* Best sellers: real scroll-snap slider driven by the arrow buttons */}
+      <section className={cn('pb-[90px]', !isLoadingBestSellers && bestSellers.length === 0 && 'hidden')}>
+        <Container>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-[40px] font-extrabold leading-[1.02] text-primary sm:text-[56px]">
+              Best sellers
             </h2>
-            <Link
-              to="/products"
-              className="text-[14px] font-semibold uppercase tracking-wider text-primary hover:text-accent flex items-center gap-1.5 transition-colors duration-200"
-            >
-              View all products <span className="text-lg">→</span>
-            </Link>
-          </div>
-
-          {/* Slider Container with Left and Right Arrows */}
-          <div className="relative">
-            {/* Left Circular Navigation Button */}
-            <button
-              onClick={handlePrevClick}
-              disabled={scrollIndex === 0}
-              className={`absolute top-1/2 -left-6 z-20 -translate-y-1/2 h-12 w-12 rounded-full bg-white border border-border-custom shadow-premium flex items-center justify-center text-primary hover:bg-[#FAFAF8] active:scale-95 transition-all duration-300 cursor-pointer disabled:opacity-0 disabled:cursor-not-allowed`}
-              aria-label="Previous products"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-
-            {/* Products Row - displaying 5 cards side by side */}
-            {isLoadingBestSellers ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[28px]">
-                {[...Array(5)].map((_, i) => (
-                  <div key={i} className="flex flex-col gap-3">
-                    <LoadingSkeleton className="aspect-square w-full rounded-premium" />
-                    <LoadingSkeleton variant="text" className="h-6 w-2/3 mt-2" />
-                    <LoadingSkeleton variant="text" className="h-5 w-1/3" />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <motion.div
-                variants={staggerContainer()}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
-                className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[28px] transition-transform duration-500 ease-out"
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => scrollSlider(-1)}
+                className="grid h-12 w-12 place-items-center rounded-full border border-primary text-primary hover:bg-primary hover:text-white cursor-pointer"
+                aria-label="Previous products"
               >
-                {bestSellers.map((product) => (
-                  <motion.div key={product.id} variants={fadeUp}>
-                    <ProductCard product={product} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
-
-            {/* Right Circular Navigation Button */}
-            <button
-              onClick={handleNextClick}
-              disabled={scrollIndex >= bestSellers.length - 5}
-              className={`absolute top-1/2 -right-6 z-20 -translate-y-1/2 h-12 w-12 rounded-full bg-white border border-border-custom shadow-premium flex items-center justify-center text-primary hover:bg-[#FAFAF8] active:scale-95 transition-all duration-300 cursor-pointer disabled:opacity-0 disabled:cursor-not-allowed`}
-              aria-label="Next products"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                onClick={() => scrollSlider(1)}
+                className="grid h-12 w-12 place-items-center rounded-full bg-primary text-white hover:bg-primary/85 cursor-pointer"
+                aria-label="Next products"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
           </div>
+
+          {isLoadingBestSellers ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="flex flex-col gap-3">
+                  <LoadingSkeleton className="aspect-square w-full rounded-premium" />
+                  <LoadingSkeleton variant="text" className="mt-2 h-6 w-2/3" />
+                  <LoadingSkeleton variant="text" className="h-5 w-1/3" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div
+              ref={sliderRef}
+              className="-mx-4 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {bestSellers.map((product) => (
+                <div key={product.id} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[calc(25%-18px)]">
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
+          )}
         </Container>
       </section>
 
-      {/* 6. Promotional Banner (Exclusive Deals, Rounded Corners 22px) */}
-      <section className="py-[100px] bg-background">
-        <Container>
-          <div className="w-full bg-primary text-white rounded-premium overflow-hidden border border-primary relative shadow-premium p-8 sm:p-12 lg:p-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              {/* Left Content */}
-              <div className="flex flex-col items-start text-left gap-4 sm:gap-6 z-10 max-w-md">
-                <span className="text-[12px] font-semibold uppercase tracking-[0.32em] text-accent select-none">
-                  New This Season
-                </span>
-                <h2 className="text-[42px] sm:text-[48px] font-bold tracking-tight text-white leading-tight">
-                  Discover the Full Collection
-                </h2>
-                <Link
-                  to="/products"
-                  className="mt-4 inline-flex px-[34px] py-[16px] bg-white text-primary text-[16px] font-semibold uppercase tracking-wider rounded-full hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 ease-out cursor-pointer shadow-sm"
-                >
-                  Shop Now <span className="ml-1">→</span>
-                </Link>
+      {/* Promo band: loud colour field and giant condensed type, as in the juice references */}
+      <section className="px-3 pb-[90px] sm:px-6">
+        <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[var(--radius-frame)] bg-sun px-6 py-16 sm:px-14 sm:py-20">
+          <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+            <div className="flex flex-col items-start gap-6">
+              <span className="rounded-full border border-primary px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-primary">
+                New this season
+              </span>
+              <h2 className="text-[56px] font-extrabold uppercase leading-[0.9] tracking-tighter text-primary sm:text-[96px] lg:text-[120px]">
+                Discover
+                <br />
+                the full
+                <br />
+                collection.
+              </h2>
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-[16px] font-bold text-white hover:-translate-y-0.5"
+              >
+                Shop now <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px]">
+              <div className="absolute inset-0 rotate-3 overflow-hidden rounded-[32px] border-[8px] border-card bg-card shadow-premium-hover">
+                <img
+                  src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800&auto=format&fit=crop"
+                  alt="New season collection"
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
               </div>
-
-              {/* Right Content: Bags Image & Circular Badge */}
-              <div className="relative h-[250px] sm:h-[350px] lg:h-[400px] w-full flex items-center justify-center lg:justify-end">
-                <div className="w-full lg:w-[85%] h-full rounded-premium overflow-hidden bg-zinc-900 border border-zinc-800">
-                  <img
-                    src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800&auto=format&fit=crop"
-                    alt="Promotional bags"
-                    className="w-full h-full object-cover object-center opacity-85"
-                  />
-                </div>
-
-                {/* Elegant Circular Badge */}
-                <div className="absolute top-6 left-6 lg:left-12 h-[110px] w-[110px] rounded-full border border-white/30 bg-primary/80 backdrop-blur-[2px] flex items-center justify-center flex-col select-none rotate-12 shadow-lg animate-pulse-slow">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
-                    New
-                  </span>
-                  <span className="text-[12px] font-bold text-white uppercase tracking-widest mt-0.5">
-                    Arrivals
-                  </span>
-                </div>
+              <div className="absolute -left-6 -top-6 grid h-[112px] w-[112px] animate-spin-slow place-items-center rounded-full bg-primary text-center text-[11px] font-extrabold uppercase leading-tight tracking-widest text-sun">
+                New
+                <br />
+                arrivals
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust tiles */}
+      <section className="pb-[100px]">
+        <Container>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            {TRUST_ITEMS.map(({ icon: Icon, title, text, tone }) => (
+              <div key={title} className={cn('flex flex-col gap-10 rounded-premium p-6 text-left', tone)}>
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-white">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <span className="block font-display text-[22px] font-extrabold leading-tight text-primary">{title}</span>
+                  <span className="mt-1 block text-[14px] font-medium text-primary/70">{text}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>

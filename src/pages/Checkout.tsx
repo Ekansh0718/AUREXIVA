@@ -98,7 +98,7 @@ export const Checkout: React.FC = () => {
 
   return (
     <Container className="py-12 sm:py-16 text-left">
-      <h1 className="text-h2 font-medium tracking-tight text-primary mb-8 select-none">
+      <h1 className="text-h2 font-extrabold tracking-tighter text-primary mb-8 select-none">
         Checkout
       </h1>
 
@@ -106,7 +106,7 @@ export const Checkout: React.FC = () => {
         {/* Billing & Shipping Form */}
         <div className="lg:col-span-2 flex flex-col gap-8">
           {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-sm px-3.5 py-2.5">
+            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-2xl px-3.5 py-2.5">
               {formError}
             </p>
           )}

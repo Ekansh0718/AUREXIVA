@@ -101,7 +101,7 @@ export const ProductDetail: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         {/* Left Column: Image Gallery */}
         <div className="flex flex-col gap-3">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-background border border-border-custom rounded-premium group">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-card border border-border-custom rounded-[var(--radius-frame)] group">
             <img
               src={galleryImages[activeImageIndex]}
               alt={`${product.name} — image ${activeImageIndex + 1}`}
@@ -152,7 +152,7 @@ export const ProductDetail: React.FC = () => {
                   key={i}
                   onClick={() => goToImage(i)}
                   aria-label={`Show image ${i + 1}`}
-                  className={`relative shrink-0 h-16 w-16 sm:h-20 sm:w-20 rounded-sm overflow-hidden border transition-all duration-300 cursor-pointer ${
+                  className={`relative shrink-0 h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden border-2 transition-all duration-300 cursor-pointer ${
                     i === activeImageIndex ? 'border-primary' : 'border-border-custom hover:border-secondary'
                   }`}
                 >
@@ -166,13 +166,13 @@ export const ProductDetail: React.FC = () => {
         {/* Right Column: Information */}
         <div className="flex flex-col gap-6">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-accent select-none">
+            <span className="inline-flex rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary select-none">
               {product.category}
             </span>
-            <h1 className="mt-2 text-h1 font-medium tracking-tight text-primary leading-tight">
+            <h1 className="mt-2 text-h1 font-extrabold tracking-tighter text-primary">
               {product.name}
             </h1>
-            <p className="mt-3 text-h3 font-medium text-primary">
+            <p className="mt-4 inline-flex rounded-full border border-primary px-4 py-1.5 text-h3 font-bold text-primary">
               {formatPrice(product.price)}
             </p>
           </div>

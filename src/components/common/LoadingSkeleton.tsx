@@ -15,8 +15,8 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
       className={cn(
         'animate-pulse-slow bg-border-custom/60',
         variant === 'circle' && 'rounded-full',
-        variant === 'rectangle' && 'rounded-sm',
-        variant === 'text' && 'h-4 w-3/4 rounded-sm',
+        variant === 'rectangle' && 'rounded-2xl',
+        variant === 'text' && 'h-4 w-3/4 rounded-2xl',
         className
       )}
       {...props}

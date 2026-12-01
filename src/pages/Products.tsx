@@ -1,7 +1,6 @@
 import React from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Container } from '@/components/common/Container'
-import { SectionTitle } from '@/components/common/SectionTitle'
 import { ProductCard } from '@/components/product/ProductCard'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton'
@@ -63,19 +62,52 @@ export const Products: React.FC = () => {
     })
   }
 
-  return (
-    <Container className="py-12 sm:py-16 text-left">
-      <SectionTitle
-        title="Catalog"
-        subtitle="Explore our curated collection of lifestyle essentials. Filter by category or search our catalog."
-      />
+  const TONES: Record<string, string> = {
+    footwear: 'bg-sky',
+    clothing: 'bg-blush',
+    electronics: 'bg-coral',
+  }
+  const bannerTone = TONES[categoryFilter] ?? 'bg-sun'
+  const bannerTitle = categoryLabel ?? (searchFilter ? `“${searchFilter}”` : 'The catalog')
 
-      <div className="flex flex-col lg:flex-row gap-8 items-start mt-8">
-        {/* Filters Sidebar */}
-        <aside className="w-full lg:w-64 flex flex-col gap-6">
-          {/* Search */}
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-primary">Search Catalog</span>
+  const chipClass = (active: boolean) =>
+    `shrink-0 rounded-full border px-5 py-2.5 text-[14px] font-bold cursor-pointer transition-all duration-300 ${
+      active
+        ? 'border-primary bg-primary text-white'
+        : 'border-primary/20 bg-card text-primary hover:border-primary'
+    }`
+
+  return (
+    <div className="px-3 pb-20 sm:px-6">
+      <div className={`mx-auto max-w-[1400px] overflow-hidden rounded-[var(--radius-frame)] px-6 py-14 text-left sm:px-14 sm:py-20 ${bannerTone}`}>
+        <span className="inline-flex rounded-full border border-primary px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-primary">
+          {products.length} {products.length === 1 ? 'product' : 'products'}
+        </span>
+        <h1 className="mt-5 text-[52px] font-extrabold uppercase leading-[0.9] tracking-tighter text-primary sm:text-[96px]">
+          {bannerTitle}
+        </h1>
+        <p className="mt-5 max-w-md text-[17px] font-medium text-primary/75">
+          Explore our curated collection of lifestyle essentials. Filter by category or search the catalog.
+        </p>
+      </div>
+
+      <Container className="mt-10 text-left">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0">
+            <button onClick={() => handleCategorySelect('')} className={chipClass(!categoryFilter)}>
+              All products
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => handleCategorySelect(cat.slug)}
+                className={chipClass(categoryFilter === cat.slug)}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+          <div className="w-full md:max-w-xs">
             <SearchInput
               value={searchFilter}
               onChange={handleSearchChange}
@@ -83,43 +115,14 @@ export const Products: React.FC = () => {
               placeholder="Search..."
             />
           </div>
+        </div>
 
-          {/* Categories */}
-          <div className="flex flex-col gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-primary">Collections</span>
-            <div className="flex flex-wrap lg:flex-col gap-2 mt-1">
-              <button
-                onClick={() => handleCategorySelect('')}
-                className={`text-xs text-left px-3.5 py-2 font-medium tracking-wide uppercase border transition-all duration-300 rounded-sm cursor-pointer ${
-                  !categoryFilter
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-border-custom bg-white text-secondary hover:border-primary hover:text-primary'
-                }`}
-              >
-                All Products
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => handleCategorySelect(cat.slug)}
-                  className={`text-xs text-left px-3.5 py-2 font-medium tracking-wide uppercase border transition-all duration-300 rounded-sm cursor-pointer ${
-                    categoryFilter === cat.slug
-                      ? 'border-primary bg-primary text-white'
-                      : 'border-border-custom bg-white text-secondary hover:border-primary hover:text-primary'
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          </div>
-        </aside>
-
+        <div className="mt-10">
         {/* Catalog Grid */}
-        <main className="flex-1 w-full">
+        <main className="w-full">
           {isLoading ? (
             /* Loading skeletons placeholder */
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex flex-col gap-3 bg-transparent">
                   <LoadingSkeleton className="aspect-square w-full rounded-premium" />
@@ -134,7 +137,7 @@ export const Products: React.FC = () => {
               variants={staggerContainer()}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"
             >
               <AnimatePresence>
                 {products.map((product) => (
@@ -146,7 +149,7 @@ export const Products: React.FC = () => {
             </motion.div>
           ) : (
             /* Empty State */
-            <div className="py-24 text-center border border-dashed border-border-custom rounded-sm">
+            <div className="py-24 text-center border-2 border-dashed border-primary/20 rounded-premium">
               <p className="text-body text-secondary">No products found matching your criteria.</p>
               <button
                 onClick={() => {
@@ -160,7 +163,8 @@ export const Products: React.FC = () => {
             </div>
           )}
         </main>
-      </div>
-    </Container>
+        </div>
+      </Container>
+    </div>
   )
 }

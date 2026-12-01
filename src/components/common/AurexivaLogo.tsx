@@ -23,7 +23,7 @@ export const AurexivaLogo: React.FC<AurexivaLogoProps> = ({ className, iconClass
       />
       <span
         className={cn(
-          'font-sans font-medium tracking-[0.26em] uppercase text-white text-[15px] leading-none whitespace-nowrap',
+          'font-display font-extrabold tracking-[0.16em] uppercase text-white text-[15px] leading-none whitespace-nowrap',
           textClassName
         )}
       >

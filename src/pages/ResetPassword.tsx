@@ -63,7 +63,7 @@ export const ResetPassword: React.FC = () => {
   if (!isRecoveryReady) {
     return (
       <Container className="py-16 sm:py-20 flex justify-center text-left">
-        <div className="w-full max-w-md border border-border-custom bg-white p-8 sm:p-10 rounded-sm text-center flex flex-col items-center gap-4">
+        <div className="w-full max-w-md border-2 border-primary bg-card p-8 sm:p-10 rounded-[32px] shadow-[8px_8px_0_0_var(--color-sun)] text-center flex flex-col items-center gap-4">
           <h1 className="text-h3 font-medium tracking-tight text-primary">Invalid or Expired Link</h1>
           <p className="text-xs text-secondary leading-relaxed">
             This password reset link is invalid or has expired. Request a new one to continue.
@@ -78,7 +78,7 @@ export const ResetPassword: React.FC = () => {
 
   return (
     <Container className="py-16 sm:py-20 flex justify-center text-left">
-      <div className="w-full max-w-md border border-border-custom bg-white p-8 sm:p-10 rounded-sm hover:shadow-premium transition-all duration-300">
+      <div className="w-full max-w-md border-2 border-primary bg-card p-8 sm:p-10 rounded-[32px] shadow-[8px_8px_0_0_var(--color-sun)] transition-all duration-300">
         <div className="flex flex-col gap-2 mb-8">
           <h1 className="text-h3 font-medium tracking-tight text-primary">Set New Password</h1>
           <p className="text-xs text-secondary">Choose a new password for your account.</p>
@@ -86,7 +86,7 @@ export const ResetPassword: React.FC = () => {
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
           {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-sm px-3.5 py-2.5">
+            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-2xl px-3.5 py-2.5">
               {formError}
             </p>
           )}
