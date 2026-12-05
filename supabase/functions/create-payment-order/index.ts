@@ -60,7 +60,7 @@ serve(async (req: Request) => {
 
     const { data: order, error: orderError } = await supabase
       .from('orders')
-      .select('id, total, status, payment_status')
+      .select('id, total, status, payment_status, order_type, advance_amount')
       .eq('id', orderId)
       .maybeSingle()
 
@@ -70,8 +70,25 @@ serve(async (req: Request) => {
       return json({ error: 'This order has already been paid or is no longer pending.' }, 409)
     }
 
+    // Wholesale orders pay a 50% advance online (the balance is collected
+    // on delivery) and must contain at least 10 pieces in total.
+    let amountToCharge = Number(order.total)
+    if (order.order_type === 'wholesale') {
+      const { data: lines, error: linesError } = await supabase
+        .from('order_items')
+        .select('quantity')
+        .eq('order_id', order.id)
+      if (linesError) return json({ error: linesError.message }, 500)
+
+      const pieces = (lines ?? []).reduce((sum: number, l: { quantity: number }) => sum + l.quantity, 0)
+      if (pieces < 10) {
+        return json({ error: 'Wholesale orders need a minimum of 10 pieces.' }, 400)
+      }
+      amountToCharge = Number(order.advance_amount)
+    }
+
     // Razorpay expects the smallest currency unit (paise for INR).
-    const amountInPaise = Math.round(order.total * 100)
+    const amountInPaise = Math.round(amountToCharge * 100)
 
     const razorpayRes = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',

@@ -3,6 +3,12 @@ import type { CartItem } from '@/services/cart'
 import type { PaymentVerificationResult } from '@/services/payment/payment.types'
 import { PaymentStatus } from '@/services/payment/payment.types'
 
+export const WHOLESALE_MIN_PIECES = 10
+export const WHOLESALE_ADVANCE_RATE = 0.5
+
+const ORDER_SELECT =
+  'id, status, payment_status, transaction_id, gateway_reference, payment_method, shipping_address, subtotal, total, created_at, order_type, advance_amount, balance_amount, business_name, gstin, phone'
+
 export interface ShippingAddress {
   fullName: string
   email: string
@@ -33,6 +39,14 @@ export interface OrderRecord {
   total: number
   createdAt: string
   items: OrderItemRecord[]
+  orderType: 'retail' | 'wholesale'
+  /** Wholesale only: the 50% charged online up front. */
+  advanceAmount: number | null
+  /** Wholesale only: the remaining 50%, collected in cash on delivery. */
+  balanceAmount: number
+  businessName: string | null
+  gstin: string | null
+  phone: string | null
 }
 
 interface OrderRow {
@@ -46,6 +60,12 @@ interface OrderRow {
   subtotal: number;
   total: number;
   created_at: string;
+  order_type: 'retail' | 'wholesale';
+  advance_amount: number | null;
+  balance_amount: number;
+  business_name: string | null;
+  gstin: string | null;
+  phone: string | null;
 }
 
 interface OrderItemRow {
@@ -80,16 +100,29 @@ const mapOrder = (row: OrderRow, items: OrderItemRow[]): OrderRecord => ({
   total: row.total,
   createdAt: row.created_at,
   items: items.map(mapOrderItem),
+  orderType: row.order_type ?? 'retail',
+  advanceAmount: row.advance_amount,
+  balanceAmount: row.balance_amount ?? 0,
+  businessName: row.business_name,
+  gstin: row.gstin,
+  phone: row.phone,
 })
+
+export interface WholesaleDetails {
+  businessName: string
+  gstin?: string
+  phone: string
+}
 
 /** Creates the order + order_items rows for the current cart. Payment has
  *  not happened yet — both `status` and `payment_status` start `pending`. */
 export const createOrder = async (
   userId: string,
-  items: CartItem[],
+  items: Pick<CartItem, 'product' | 'variant' | 'color' | 'quantity'>[],
   shippingAddress: ShippingAddress,
   subtotal: number,
-  total: number
+  total: number,
+  wholesale?: WholesaleDetails
 ): Promise<OrderRecord> => {
   const { data: order, error: orderError } = await supabase
     .from('orders')
@@ -98,8 +131,16 @@ export const createOrder = async (
       shipping_address: shippingAddress as unknown as Record<string, unknown>,
       subtotal,
       total,
+      ...(wholesale
+        ? {
+            order_type: 'wholesale' as const,
+            business_name: wholesale.businessName,
+            gstin: wholesale.gstin || null,
+            phone: wholesale.phone,
+          }
+        : {}),
     })
-    .select('id, status, payment_status, transaction_id, gateway_reference, payment_method, shipping_address, subtotal, total, created_at')
+    .select(ORDER_SELECT)
     .single()
 
   if (orderError) throw orderError
@@ -163,7 +204,7 @@ export const markOrderAsCashOnDelivery = async (orderId: string): Promise<void> 
 export const getOrder = async (orderId: string): Promise<OrderRecord | null> => {
   const { data: order, error: orderError } = await supabase
     .from('orders')
-    .select('id, status, payment_status, transaction_id, gateway_reference, payment_method, shipping_address, subtotal, total, created_at')
+    .select(ORDER_SELECT)
     .eq('id', orderId)
     .maybeSingle()
 
@@ -183,7 +224,7 @@ export const getOrder = async (orderId: string): Promise<OrderRecord | null> => 
 export const fetchUserOrders = async (userId: string): Promise<OrderRecord[]> => {
   const { data: orders, error: ordersError } = await supabase
     .from('orders')
-    .select('id, status, payment_status, transaction_id, gateway_reference, payment_method, shipping_address, subtotal, total, created_at')
+    .select(ORDER_SELECT)
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
 

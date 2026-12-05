@@ -11,6 +11,7 @@ import { Cart } from '@/pages/Cart'
 import { Profile } from '@/pages/Profile'
 import { Orders } from '@/pages/Orders'
 import { Checkout } from '@/pages/Checkout'
+import { BulkOrder } from '@/pages/BulkOrder'
 import { MockPaymentGateway } from '@/pages/payment/MockPaymentGateway'
 import { PaymentCallback } from '@/pages/payment/PaymentCallback'
 import { OrderConfirmation } from '@/pages/OrderConfirmation'
@@ -59,6 +60,14 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <Checkout />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'bulk-order',
+        element: (
+          <ProtectedRoute>
+            <BulkOrder />
           </ProtectedRoute>
         ),
       },

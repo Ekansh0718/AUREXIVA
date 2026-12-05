@@ -41,6 +41,7 @@ export const Footer: React.FC = () => {
 
   const customerServiceLinks = [
     { label: 'Track Order', href: '/orders' },
+    { label: 'Bulk / Wholesale Orders', href: '/bulk-order' },
     { label: 'Shipping Policy', href: '/policies/shipping' },
     { label: 'Return & Refund Policy', href: '/policies/returns' },
     { label: 'Contact Us', href: '/contact' },

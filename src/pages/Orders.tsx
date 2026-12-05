@@ -117,6 +117,11 @@ export const Orders: React.FC = () => {
                   <div className="text-left sm:text-right">
                     <p className="text-[10px] uppercase font-bold text-secondary tracking-wider">Total Amount</p>
                     <p className="text-btn font-bold text-primary mt-0.5">{formatPrice(order.total)}</p>
+                    {order.orderType === 'wholesale' && (
+                      <p className="mt-0.5 text-[11px] font-semibold text-accent">
+                        Bulk · {formatPrice(order.balanceAmount)} due on delivery
+                      </p>
+                    )}
                   </div>
 
                   <Link

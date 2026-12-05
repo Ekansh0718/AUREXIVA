@@ -38,7 +38,8 @@ export const OrderConfirmation: React.FC = () => {
     )
   }
 
-  const isCod = order.paymentMethod === 'cod'
+  const isWholesale = order.orderType === 'wholesale'
+  const isCod = !isWholesale && order.paymentMethod === 'cod'
 
   return (
     <Container className="py-16 sm:py-24 flex justify-center text-left">
@@ -47,9 +48,11 @@ export const OrderConfirmation: React.FC = () => {
           <CheckCircle2 className="h-12 w-12 text-success" />
           <h1 className="text-h2 font-medium tracking-tight text-primary">Order Confirmed</h1>
           <p className="text-sm text-secondary">
-            {isCod
-              ? "Thank you — your order has been placed. Pay in cash when it's delivered."
-              : 'Thank you — your order has been placed and payment received.'}
+            {isWholesale
+              ? 'Thank you — your bulk order is placed and the 50% advance is received. Pay the balance in cash on delivery.'
+              : isCod
+                ? "Thank you — your order has been placed. Pay in cash when it's delivered."
+                : 'Thank you — your order has been placed and payment received.'}
           </p>
         </div>
 
@@ -96,6 +99,18 @@ export const OrderConfirmation: React.FC = () => {
             <span>Total</span>
             <span>{formatPrice(order.total)}</span>
           </div>
+          {isWholesale && (
+            <div className="flex flex-col gap-1.5 rounded-2xl bg-sun p-4 text-xs font-semibold text-primary">
+              <div className="flex justify-between">
+                <span>Advance paid (50%)</span>
+                <span>{formatPrice(order.advanceAmount ?? 0)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Balance due on delivery</span>
+                <span>{formatPrice(order.balanceAmount)}</span>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 mt-2">

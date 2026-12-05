@@ -107,6 +107,12 @@ export interface Database {
           transaction_id: string | null;
           gateway_reference: string | null;
           payment_method: string | null;
+          order_type: "retail" | "wholesale";
+          advance_amount: number | null;
+          balance_amount: number;
+          business_name: string | null;
+          gstin: string | null;
+          phone: string | null;
           created_at: string;
           updated_at: string;
         };

@@ -27,6 +27,7 @@ export const Navbar: React.FC = () => {
     { name: 'Footwear', path: '/products?category=footwear' },
     { name: 'Clothing', path: '/products?category=clothing' },
     { name: 'Electronics', path: '/products?category=electronics' },
+    { name: 'Bulk Order', path: '/bulk-order' },
   ]
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -41,6 +42,9 @@ export const Navbar: React.FC = () => {
   const isLinkActive = (path: string) => {
     if (path === '/') {
       return location.pathname === '/'
+    }
+    if (!path.startsWith('/products')) {
+      return location.pathname === path
     }
     if (location.pathname === '/products') {
       const searchParams = new URLSearchParams(location.search)
