@@ -92,13 +92,13 @@ export const ProductDetail: React.FC = () => {
       {/* Back button */}
       <Link
         to="/products"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-secondary hover:text-primary transition-colors duration-200 mb-8 select-none"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-secondary hover:text-primary transition-colors duration-200 mb-4 py-2 select-none"
       >
         <ChevronLeft className="h-4 w-4" />
         Back to Catalog
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
         {/* Left Column: Image Gallery */}
         <div className="flex flex-col gap-3">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-card border border-border-custom rounded-[var(--radius-frame)] group">
@@ -118,14 +118,14 @@ export const ProductDetail: React.FC = () => {
                 <button
                   onClick={() => goToImage(activeImageIndex - 1)}
                   aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/90 border border-border-custom flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-white"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 border border-border-custom flex items-center justify-center text-primary opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-white"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => goToImage(activeImageIndex + 1)}
                   aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/90 border border-border-custom flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 border border-border-custom flex items-center justify-center text-primary opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-white"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -195,7 +195,7 @@ export const ProductDetail: React.FC = () => {
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`px-4 py-2.5 text-xs font-semibold tracking-wider border rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`min-h-10 px-4 py-2.5 text-xs font-semibold tracking-wider border rounded-full transition-all duration-300 cursor-pointer ${
                       selectedSize === size
                         ? 'border-primary bg-primary text-white'
                         : 'border-border-custom bg-white text-secondary hover:border-primary hover:text-primary'
@@ -217,7 +217,7 @@ export const ProductDetail: React.FC = () => {
                   <button
                     key={color}
                     onClick={() => setSelectedColor(color)}
-                    className={`px-4 py-2.5 text-xs font-semibold tracking-wider border rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`min-h-10 px-4 py-2.5 text-xs font-semibold tracking-wider border rounded-full transition-all duration-300 cursor-pointer ${
                       selectedColor === color
                         ? 'border-primary bg-primary text-white'
                         : 'border-border-custom bg-white text-secondary hover:border-primary hover:text-primary'

@@ -22,10 +22,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
       <Link to={`/product/${product.slug}`} className="flex flex-col h-full">
         <div
           className={cn(
-            'relative w-full rounded-premium border border-border-custom bg-card p-2.5 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-premium-hover'
+            'relative w-full rounded-[22px] sm:rounded-premium border border-border-custom bg-card p-1.5 sm:p-2.5 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:shadow-premium-hover'
           )}
         >
-          <div className="relative aspect-square w-full overflow-hidden rounded-[20px]">
+          <div className="relative aspect-square w-full overflow-hidden rounded-[16px] sm:rounded-[20px]">
             <motion.img
               variants={{
                 initial: { scale: 1 },
@@ -44,14 +44,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
             )}
           </div>
 
-          <span className="absolute right-6 bottom-6 grid h-11 w-11 place-items-center rounded-full bg-primary text-white opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+          <span className="absolute right-4 bottom-4 hidden sm:grid h-11 w-11 place-items-center rounded-full bg-primary text-white opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
             <ArrowUpRight className="h-5 w-5" />
           </span>
         </div>
 
-        <div className="mt-4 flex items-start justify-between gap-3 px-1">
+        <div className="mt-3 flex flex-col items-start gap-2 px-1 sm:mt-4 sm:flex-row sm:justify-between sm:gap-3">
           <div className="min-w-0">
-            <h3 className="font-display text-[20px] font-bold leading-tight text-primary line-clamp-1">
+            <h3 className="font-display text-[16px] font-bold leading-tight text-primary line-clamp-1 sm:text-[20px]">
               {product.name}
             </h3>
             {product.rating && (
@@ -64,7 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className }) 
               </div>
             )}
           </div>
-          <span className="shrink-0 rounded-full border border-primary px-3 py-1 text-[15px] font-bold text-primary">
+          <span className="shrink-0 rounded-full border border-primary px-2.5 py-0.5 text-[13px] sm:px-3 sm:py-1 sm:text-[15px] font-bold text-primary">
             {formatPrice(product.price)}
           </span>
         </div>

@@ -130,7 +130,7 @@ export const HeroCarousel: React.FC = () => {
         onClick={handleStageClick}
         onMouseMove={handleMove}
         className={cn(
-          'relative -mt-[76px] flex h-screen min-h-[700px] w-full flex-col overflow-hidden pt-[76px] text-primary',
+          'relative -mt-[76px] flex min-h-[max(100svh,700px)] w-full lg:h-screen flex-col overflow-hidden pt-[76px] text-primary',
           count > 1 && 'cursor-pointer'
         )}
       >
@@ -167,7 +167,7 @@ export const HeroCarousel: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="relative grid flex-1 grid-cols-1 items-center gap-8 px-6 pb-28 pt-8 sm:px-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6 lg:px-20 lg:pb-24 lg:pt-0">
+            <div className="relative grid flex-1 grid-cols-1 items-center gap-6 px-6 pb-28 pt-6 sm:gap-8 sm:px-12 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6 lg:px-20 lg:pb-24 lg:pt-0">
               {/* Left: arrows, headline, copy, CTA */}
               <div className="flex flex-col items-start gap-6 text-left lg:max-w-[440px]">
                 <div className="flex items-center gap-2">
@@ -192,7 +192,7 @@ export const HeroCarousel: React.FC = () => {
 
                 <AnimatePresence mode="wait">
                   <motion.div key={active.id} className="flex flex-col items-start gap-6" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <h1 className="text-[52px] font-extrabold leading-[0.95] tracking-tighter sm:text-[68px] lg:text-[80px]">
+                    <h1 className="text-[44px] font-extrabold leading-[0.95] tracking-tighter sm:text-[68px] lg:text-[80px]">
                       <RevealLine>{lineOne}</RevealLine>
                       <RevealLine delay={0.08}>{lineTwo}</RevealLine>
                     </h1>
@@ -224,7 +224,7 @@ export const HeroCarousel: React.FC = () => {
               </div>
 
               {/* Centre: the category's hero product on a tilted card, with mouse parallax */}
-              <div className="relative mx-auto h-[380px] w-[300px] sm:h-[480px] sm:w-[380px] lg:h-[560px] lg:w-[450px]">
+              <div className="relative mx-auto h-[300px] w-[250px] sm:h-[480px] sm:w-[380px] lg:h-[560px] lg:w-[450px]">
                 <AnimatePresence mode="popLayout">
                   <motion.div
                     key={active.id}
@@ -268,7 +268,7 @@ export const HeroCarousel: React.FC = () => {
               </div>
 
               {/* Right: category stats */}
-              <div className="flex flex-col items-start gap-3 text-left lg:items-end lg:text-right">
+              <div className="hidden flex-col items-start gap-3 text-left lg:flex lg:items-end lg:text-right">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}

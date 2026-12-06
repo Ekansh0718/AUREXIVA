@@ -50,7 +50,7 @@ export const Cart: React.FC = () => {
                 </div>
 
                 {/* Details */}
-                <div className="flex flex-1 flex-col justify-between">
+                <div className="flex min-w-0 flex-1 flex-col justify-between">
                   <div>
                     <div className="flex justify-between gap-2">
                       <h3 className="text-body font-medium text-primary line-clamp-1">
@@ -58,7 +58,7 @@ export const Cart: React.FC = () => {
                           {item.product.name}
                         </Link>
                       </h3>
-                      <p className="text-btn font-semibold text-primary">
+                      <p className="shrink-0 text-btn font-semibold text-primary">
                         {formatPrice(item.product.price * item.quantity)}
                       </p>
                     </div>
@@ -79,7 +79,7 @@ export const Cart: React.FC = () => {
                       <button
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                         disabled={item.quantity <= 1}
-                        className="p-1.5 hover:bg-background text-secondary transition-colors cursor-pointer rounded-l-full disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="p-2.5 sm:p-1.5 hover:bg-background text-secondary transition-colors cursor-pointer rounded-l-full disabled:opacity-40 disabled:cursor-not-allowed"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="h-3 w-3" />
@@ -87,7 +87,7 @@ export const Cart: React.FC = () => {
                       <span className="px-3 text-xs font-semibold text-primary select-none">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="p-1.5 hover:bg-background text-secondary transition-colors cursor-pointer"
+                        className="p-2.5 sm:p-1.5 hover:bg-background text-secondary transition-colors cursor-pointer"
                         aria-label="Increase quantity"
                       >
                         <Plus className="h-3 w-3" />
@@ -96,7 +96,7 @@ export const Cart: React.FC = () => {
 
                     <button
                       onClick={() => removeItem(item.id)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-error transition-colors duration-200 cursor-pointer"
+                      className="inline-flex min-h-10 min-w-10 items-center justify-center gap-1 text-xs font-semibold text-secondary hover:text-error transition-colors duration-200 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span className="hidden sm:inline">Remove</span>

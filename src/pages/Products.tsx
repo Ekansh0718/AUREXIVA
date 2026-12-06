@@ -122,7 +122,7 @@ export const Products: React.FC = () => {
         <main className="w-full">
           {isLoading ? (
             /* Loading skeletons placeholder */
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+             <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10">
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex flex-col gap-3 bg-transparent">
                   <LoadingSkeleton className="aspect-square w-full rounded-premium" />
@@ -137,7 +137,7 @@ export const Products: React.FC = () => {
               variants={staggerContainer()}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10"
             >
               <AnimatePresence>
                 {products.map((product) => (

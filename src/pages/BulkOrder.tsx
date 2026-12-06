@@ -148,6 +148,7 @@ const ProductPicker: React.FC<{ product: Product; onAdd: (line: Omit<OrderLine, 
         <Plus className="h-4 w-4" />
         {product.inStock ? 'Add to order' : 'Sold out'}
       </button>
+
     </div>
   )
 }
@@ -248,7 +249,7 @@ export const BulkOrder: React.FC = () => {
   const isBusy = isSubmitting || isPaymentProcessing
 
   return (
-    <div className="flex flex-col gap-10 pb-20 text-left">
+    <div className="flex flex-col gap-10 pb-28 text-left lg:pb-20">
       {/* Intro band */}
       <section className="px-3 pt-4 sm:px-6">
         <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[var(--radius-frame)] bg-sun px-6 py-12 sm:px-14 sm:py-16">
@@ -410,7 +411,7 @@ export const BulkOrder: React.FC = () => {
           </div>
 
           {/* Order summary */}
-          <aside className="flex flex-col gap-5 rounded-premium border border-border-custom bg-card p-6 lg:sticky lg:top-[92px]">
+          <aside id="bulk-summary" className="flex scroll-mt-24 flex-col gap-5 rounded-premium border border-border-custom bg-card p-6 lg:sticky lg:top-[92px]">
             <h2 className="font-display text-[22px] font-extrabold text-primary">Your bulk order</h2>
 
             <div>
@@ -527,6 +528,27 @@ export const BulkOrder: React.FC = () => {
           </aside>
         </form>
       </Container>
+
+      {/* Mobile: the summary sits below the form, so keep the running total in reach */}
+      {pieces > 0 && (
+        <div className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-full bg-primary py-2 pl-5 pr-2 text-white shadow-[0_18px_40px_-14px_rgba(22,19,14,0.6)] lg:hidden">
+          <div className="min-w-0 leading-tight">
+            <p className="text-[13px] font-bold">
+              {pieces} / {WHOLESALE_MIN_PIECES} pieces
+            </p>
+            <p className="truncate text-[11px] text-white/65">
+              {meetsMinimum ? `Pay ${formatPrice(advance)} now` : `Add ${remaining} more to continue`}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => document.getElementById('bulk-summary')?.scrollIntoView({ behavior: 'smooth' })}
+            className="h-10 shrink-0 rounded-full bg-sun px-5 text-[13px] font-bold text-primary cursor-pointer"
+          >
+            View order
+          </button>
+        </div>
+      )}
     </div>
   )
 }

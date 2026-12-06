@@ -94,12 +94,12 @@ export const Footer: React.FC = () => {
             {/* Shop */}
             <div className="flex flex-col gap-5">
               <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-sun">Shop</span>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-1 lg:gap-3">
                 {shopLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-[17px] font-medium text-white/75 hover:text-white hover:underline hover:underline-offset-4"
+                      className="inline-block py-1.5 text-[17px] font-medium text-white/75 hover:text-white hover:underline hover:underline-offset-4 lg:py-0"
                     >
                       {link.label}
                     </Link>
@@ -111,12 +111,12 @@ export const Footer: React.FC = () => {
             {/* Customer service */}
             <div className="flex flex-col gap-5">
               <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-sun">Customer Service</span>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-1 lg:gap-3">
                 {customerServiceLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.href}
-                      className="text-[17px] font-medium text-white/75 hover:text-white hover:underline hover:underline-offset-4"
+                      className="inline-block py-1.5 text-[17px] font-medium text-white/75 hover:text-white hover:underline hover:underline-offset-4 lg:py-0"
                     >
                       {link.label}
                     </Link>
@@ -173,8 +173,8 @@ export const Footer: React.FC = () => {
             <div className="flex flex-col items-center gap-3 md:flex-row md:gap-8">
               <span>© {currentYear} AUREXIVA PRODUCT PRIVATE LIMITED. All rights reserved.</span>
               <div className="flex gap-6">
-                <Link to="/policies/privacy" className="hover:text-white">Privacy Policy</Link>
-                <Link to="/policies/terms" className="hover:text-white">Terms of Service</Link>
+                <Link to="/policies/privacy" className="inline-block py-2 hover:text-white">Privacy Policy</Link>
+                <Link to="/policies/terms" className="inline-block py-2 hover:text-white">Terms of Service</Link>
               </div>
             </div>
             <span className="select-none text-[13px] text-white/45">Secure checkout on every order</span>
