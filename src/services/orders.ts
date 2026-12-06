@@ -242,3 +242,28 @@ export const fetchUserOrders = async (userId: string): Promise<OrderRecord[]> =>
 
   return orderRows.map((row) => mapOrder(row, itemRows.filter((item) => item.order_id === row.id)))
 }
+
+/** Admin only: every order in the shop, newest first. Relies on the
+ *  orders_admin_select / order_items_admin_select policies (0013); for a
+ *  non-admin the same query just returns that user's own orders. */
+export const fetchAllOrders = async (): Promise<OrderRecord[]> => {
+  const { data: orders, error: ordersError } = await supabase
+    .from('orders')
+    .select(ORDER_SELECT)
+    .order('created_at', { ascending: false })
+    .limit(500)
+
+  if (ordersError) throw ordersError
+  const orderRows = (orders ?? []) as unknown as OrderRow[]
+  if (orderRows.length === 0) return []
+
+  const { data: items, error: itemsError } = await supabase
+    .from('order_items')
+    .select('id, order_id, product_id, product_name, variant, color, unit_price, quantity')
+    .in('order_id', orderRows.map((o) => o.id))
+
+  if (itemsError) throw itemsError
+  const itemRows = (items ?? []) as unknown as (OrderItemRow & { order_id: string })[]
+
+  return orderRows.map((row) => mapOrder(row, itemRows.filter((item) => item.order_id === row.id)))
+}

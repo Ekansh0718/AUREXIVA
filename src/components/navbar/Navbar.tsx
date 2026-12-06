@@ -13,7 +13,7 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const isScrolled = useScroll(10)
-  const { user, signOut } = useAuth()
+  const { user, profile, signOut } = useAuth()
   const { totalCount } = useCart()
 
   const handleLogout = async () => {
@@ -28,6 +28,7 @@ export const Navbar: React.FC = () => {
     { name: 'Clothing', path: '/products?category=clothing' },
     { name: 'Electronics', path: '/products?category=electronics' },
     { name: 'Bulk Order', path: '/bulk-order' },
+    ...(profile?.is_admin ? [{ name: 'Admin Orders', path: '/admin/orders' }] : []),
   ]
 
   const handleSearchSubmit = (e: React.FormEvent) => {

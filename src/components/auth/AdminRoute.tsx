@@ -1,5 +1,5 @@
 import React from 'react'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
 
 /** Like ProtectedRoute, but also requires profile.is_admin. RLS already
@@ -8,12 +8,18 @@ import { useAuth } from '@/context/AuthContext'
  *  customer in the first place. */
 export const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, profile, isLoading } = useAuth()
+  const location = useLocation()
 
   if (isLoading) {
     return <div className="flex min-h-[50vh] items-center justify-center text-xs text-secondary">Loading...</div>
   }
 
-  if (!user || !profile?.is_admin) {
+  // Signed out: send to the login page and come back here afterwards.
+  if (!user) {
+    return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />
+  }
+
+  if (!profile?.is_admin) {
     return <Navigate to="/" replace />
   }
 

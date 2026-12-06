@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Home } from '@/pages/Home'
 import { Products } from '@/pages/Products'
@@ -22,6 +22,7 @@ import { ShippingPolicy } from '@/pages/policies/ShippingPolicy'
 import { AboutUs } from '@/pages/AboutUs'
 import { Contact } from '@/pages/Contact'
 import { AddProducts } from '@/pages/internal/AddProducts'
+import { AdminOrders } from '@/pages/internal/AdminOrders'
 import { NotFound } from '@/pages/NotFound'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { AdminRoute } from '@/components/auth/AdminRoute'
@@ -101,6 +102,15 @@ export const router = createBrowserRouter([
           </AdminRoute>
         ),
       },
+      {
+        path: 'admin/orders',
+        element: (
+          <AdminRoute>
+            <AdminOrders />
+          </AdminRoute>
+        ),
+      },
+      { path: 'admin', element: <Navigate to="/admin/orders" replace /> },
       { path: '*', element: <NotFound /> },
     ],
   },
