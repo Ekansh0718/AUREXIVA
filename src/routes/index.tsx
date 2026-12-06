@@ -23,6 +23,7 @@ import { AboutUs } from '@/pages/AboutUs'
 import { Contact } from '@/pages/Contact'
 import { AddProducts } from '@/pages/internal/AddProducts'
 import { AdminOrders } from '@/pages/internal/AdminOrders'
+import { ScanOrder } from '@/pages/internal/ScanOrder'
 import { NotFound } from '@/pages/NotFound'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { AdminRoute } from '@/components/auth/AdminRoute'
@@ -107,6 +108,14 @@ export const router = createBrowserRouter([
         element: (
           <AdminRoute>
             <AdminOrders />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: 'scan/:orderId',
+        element: (
+          <AdminRoute>
+            <ScanOrder />
           </AdminRoute>
         ),
       },

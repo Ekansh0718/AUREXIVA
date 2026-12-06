@@ -29,7 +29,7 @@ const statusLabel = (order: OrderRecord) => {
 
 /** Full-screen overlay: the label preview plus Print / Close. Only the label
  *  itself is printed (see the @media print rules in index.css). */
-const LabelModal: React.FC<{ order: OrderRecord; onClose: () => void }> = ({ order, onClose }) => (
+export const LabelModal: React.FC<{ order: OrderRecord; onClose: () => void }> = ({ order, onClose }) => (
   <div
     role="dialog"
     aria-modal="true"

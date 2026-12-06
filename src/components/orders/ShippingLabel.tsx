@@ -22,13 +22,10 @@ export const getCollectAmount = (order: OrderRecord): number => {
   return order.paymentMethod === 'cod' ? order.total : 0
 }
 
-/** Plain-text QR payload: order id + who it is for, readable by any scanner. */
+/** The QR holds a link, not plain text: a phone camera then opens the shop's
+ *  /scan page, which pops up this order's details (admin sign-in required). */
 export const buildQrPayload = (order: OrderRecord): string =>
-  [
-    `AUREXIVA ORDER ${order.id}`,
-    `Name: ${order.shippingAddress.fullName}`,
-    `Phone: ${order.phone ?? '-'}`,
-  ].join('\n')
+  `${window.location.origin}/scan/${order.id}`
 
 /**
  * A 100mm x 150mm (4x6in) parcel label, the size courier thermal printers use.
@@ -123,7 +120,7 @@ export const ShippingLabel: React.FC<{ order: OrderRecord }> = ({ order }) => {
           <p className="break-all font-mono text-[8px]">{order.id}</p>
           <p className="text-[8px]">{new Date(order.createdAt).toLocaleDateString('en-IN')}</p>
         </div>
-        <QRCodeSVG value={buildQrPayload(order)} size={92} level="M" marginSize={0} className="shrink-0" />
+        <QRCodeSVG value={buildQrPayload(order)} size={100} level="M" marginSize={0} className="shrink-0" />
       </div>
     </div>
   )
