@@ -13,6 +13,7 @@ import { usePayment } from '@/hooks/usePayment'
 import { createOrder, markOrderAsCashOnDelivery } from '@/services/orders'
 import { paymentConfig } from '@/services/payment/payment.config'
 import { formatPrice } from '@/utils/format'
+import { getShipping } from '@/utils/shipping'
 import { getErrorMessage } from '@/utils/errors'
 import { cn } from '@/utils/cn'
 
@@ -44,7 +45,7 @@ export const Checkout: React.FC = () => {
     defaultValues: { email: user?.email ?? '' },
   })
 
-  const shipping = subtotal > 800 ? 0 : 99
+  const shipping = getShipping(subtotal, items.map((i) => i.product.slug))
   const total = items.length > 0 ? subtotal + shipping : 0
 
   useEffect(() => {

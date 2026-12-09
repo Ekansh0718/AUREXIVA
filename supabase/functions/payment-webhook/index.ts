@@ -14,9 +14,10 @@
 //        Active events: payment.captured, payment.failed
 //        Secret: generate one and set it below
 //   4. supabase secrets set RAZORPAY_WEBHOOK_SECRET=<the secret from step 3>
-//      supabase secrets set SUPABASE_SERVICE_ROLE_KEY=<from Project Settings > API>
+//      (SUPABASE_SERVICE_ROLE_KEY is provided to edge functions automatically.)
 //
-// NOT DEPLOYED YET — deploy once real Razorpay credentials are configured.
+// The webhook is the safety net for customers who close the tab right after
+// paying: Razorpay calls it directly, so the order is still marked paid.
 
 // @ts-expect-error -- Deno global, not resolvable by the Vite/Node TS project
 import { serve } from 'https://deno.land/std@0.208.0/http/server.ts'

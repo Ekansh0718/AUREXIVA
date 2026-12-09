@@ -62,7 +62,9 @@ serve(async (req: Request) => {
 
     // @ts-expect-error -- Deno global
     const razorpayKeySecret = Deno.env.get('RAZORPAY_KEY_SECRET')
-    if (!razorpayKeySecret) {
+    // @ts-expect-error -- Deno global
+    const razorpayKeyId = Deno.env.get('RAZORPAY_KEY_ID')
+    if (!razorpayKeySecret || !razorpayKeyId) {
       return json({ error: 'Razorpay is not configured on the server yet.' }, 500)
     }
 
@@ -99,6 +101,48 @@ serve(async (req: Request) => {
         reason: 'Signature verification failed.',
       })
     }
+
+    // The signature proves the payment is genuine, but not that it belongs to
+    // THIS shop order: someone could pay a cheap order and replay those ids
+    // against an expensive one. So fetch the Razorpay order (which we created
+    // in create-payment-order with notes.order_id) and require it to match.
+    const rzpOrderRes = await fetch(`https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpay_order_id)}`, {
+      headers: { Authorization: 'Basic ' + btoa(`${razorpayKeyId}:${razorpayKeySecret}`) },
+    })
+    const rzpOrder = await rzpOrderRes.json()
+    if (!rzpOrderRes.ok || rzpOrder?.notes?.order_id !== orderId) {
+      return json({
+        status: 'failed',
+        transactionId: razorpay_payment_id,
+        gatewayReference: razorpay_order_id,
+        paymentMethod: 'razorpay',
+        reason: 'This payment does not belong to this order.',
+      })
+    }
+
+    // Record the payment server-side with the service role, so the order is
+    // marked paid automatically and the browser is never trusted to say so.
+    // @ts-expect-error -- Deno global
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+    if (!serviceKey) {
+      return json({ error: 'Server is missing SUPABASE_SERVICE_ROLE_KEY.' }, 500)
+    }
+    const admin = createClient(
+      // @ts-expect-error -- Deno global
+      Deno.env.get('SUPABASE_URL') ?? '',
+      serviceKey
+    )
+    const { error: updateError } = await admin
+      .from('orders')
+      .update({
+        payment_status: 'success',
+        status: 'paid',
+        transaction_id: razorpay_payment_id,
+        gateway_reference: razorpay_order_id,
+        payment_method: 'razorpay',
+      })
+      .eq('id', orderId)
+    if (updateError) return json({ error: updateError.message }, 500)
 
     return json({
       status: 'success',

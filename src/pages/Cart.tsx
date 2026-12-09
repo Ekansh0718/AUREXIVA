@@ -7,11 +7,12 @@ import { PrimaryButton } from '@/components/ui/Button'
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton'
 import { useCart } from '@/context/CartContext'
 import { formatPrice } from '@/utils/format'
+import { getShipping } from '@/utils/shipping'
 
 export const Cart: React.FC = () => {
   const { items, isLoading, updateQuantity, removeItem, subtotal } = useCart()
 
-  const shipping = subtotal > 800 ? 0 : 99
+  const shipping = getShipping(subtotal, items.map((i) => i.product.slug))
   const total = items.length > 0 ? subtotal + shipping : 0
 
   if (isLoading) {
