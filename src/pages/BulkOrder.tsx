@@ -219,6 +219,12 @@ export const BulkOrder: React.FC = () => {
     setIsSubmitting(true)
 
     try {
+      // PAYMENTS PAUSED (temporary): bulk orders need the online advance, so
+      // stop before an unpaid order is created. Set to false to restore.
+      const PAYMENTS_PAUSED = true as boolean
+      if (PAYMENTS_PAUSED) {
+        throw new Error('Bulk orders are temporarily paused. Please try again tomorrow.')
+      }
       const order = await createOrder(
         user.id,
         lines,

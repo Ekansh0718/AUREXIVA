@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Banknote, CreditCard } from 'lucide-react'
+// CreditCard is only used by the commented-out "Pay Online" option (payments paused).
+import { Banknote /*, CreditCard */ } from 'lucide-react'
 import { Container } from '@/components/common/Container'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton } from '@/components/ui/Button'
@@ -32,7 +33,9 @@ export const Checkout: React.FC = () => {
   const { user } = useAuth()
   const { items, subtotal, clearCart, isLoading: isCartLoading } = useCart()
   const { initiatePayment, isProcessing: isPaymentProcessing } = usePayment()
-  const [paymentMethod, setPaymentMethod] = useState<'online' | 'cod'>('online')
+  // PAYMENTS PAUSED (temporary): default to COD while online payment is hidden.
+  // To restore, change 'cod' back to 'online' and uncomment the "Pay Online" button below.
+  const [paymentMethod, setPaymentMethod] = useState<'online' | 'cod'>('cod')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const hasPlacedOrderRef = useRef(false)
@@ -172,6 +175,7 @@ export const Checkout: React.FC = () => {
               Payment Method
             </h3>
             <div className="flex flex-col gap-3">
+              {/* PAYMENTS PAUSED (temporary) — "Pay Online" option commented out.
               <button
                 type="button"
                 onClick={() => setPaymentMethod('online')}
@@ -198,6 +202,7 @@ export const Checkout: React.FC = () => {
                   </span>
                 </span>
               </button>
+              */}
 
               <button
                 type="button"

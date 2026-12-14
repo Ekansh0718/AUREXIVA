@@ -47,13 +47,17 @@ export interface PaymentConfig {
   currency: string
 }
 
-const readEnv = (value: string | undefined, fallback = ''): string =>
-  value && value.length > 0 ? value : fallback
+// Trimmed so a stray space/tab pasted into a hosting dashboard (e.g. Vercel)
+// can't silently break a value like VITE_PAYMENT_PROVIDER.
+const readEnv = (value: string | undefined, fallback = ''): string => {
+  const trimmed = value?.trim()
+  return trimmed && trimmed.length > 0 ? trimmed : fallback
+}
 
 const origin = typeof window !== 'undefined' ? window.location.origin : ''
 
 export const paymentConfig: PaymentConfig = {
-  provider: readEnv(import.meta.env.VITE_PAYMENT_PROVIDER, 'mock') as PaymentProviderName,
+  provider: readEnv(import.meta.env.VITE_PAYMENT_PROVIDER, 'mock').toLowerCase() as PaymentProviderName,
   environment: readEnv(import.meta.env.VITE_PAYMENT_ENV, 'sandbox') as PaymentEnvironment,
 
   // TODO(bank-integration): VITE_PAYMENT_MERCHANT_ID
