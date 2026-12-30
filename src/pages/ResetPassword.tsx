@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AuthShell } from '@/components/auth/AuthShell'
+import { AuthShell, FormError } from '@/components/auth/AuthShell'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton } from '@/components/ui/Button'
 import { supabase } from '@/lib/supabase'
@@ -62,54 +62,39 @@ export const ResetPassword: React.FC = () => {
 
   if (!isRecoveryReady) {
     return (
-      <AuthShell className="text-center flex flex-col items-center gap-4">
-          <h1 className="text-h1 font-semibold text-primary">Invalid or Expired Link</h1>
-          <p className="text-[14px] text-secondary leading-relaxed">
-            This password reset link is invalid or has expired. Request a new one to continue.
-          </p>
-          <Link to="/forgot-password" className="mt-2 text-xs font-semibold text-accent underline hover:text-accent/80 transition-colors">
-            Request New Link
-          </Link>
-        </AuthShell>
+      <AuthShell title="This link has expired" description="Request a new password reset link to continue.">
+        <Link to="/forgot-password" className="inline-grid h-12 w-full place-items-center rounded-full bg-primary text-[15px] font-medium text-white hover:bg-primary/90">
+          Request a new link
+        </Link>
+      </AuthShell>
     )
   }
 
   return (
-    <AuthShell>
-        <div className="flex flex-col gap-1.5 mb-6">
-          <h1 className="text-h1 font-semibold text-primary">Set New Password</h1>
-          <p className="text-[14px] text-secondary">Choose a new password for your account.</p>
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-          {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-xl px-3.5 py-2.5">
-              {formError}
-            </p>
-          )}
-
+    <AuthShell title="Set a new password" description="Choose a new password for your account.">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+          <FormError message={formError} />
           <Input
-            label="New Password"
+            label="New password"
             type="password"
-            placeholder="••••••••"
+            autoComplete="new-password"
+            helperText="At least 6 characters"
             error={errors.password?.message}
             disabled={isSubmitting}
             {...register('password')}
           />
-
           <Input
-            label="Confirm New Password"
+            label="Confirm new password"
             type="password"
-            placeholder="••••••••"
+            autoComplete="new-password"
             error={errors.confirmPassword?.message}
             disabled={isSubmitting}
             {...register('confirmPassword')}
           />
-
-          <PrimaryButton type="submit" isLoading={isSubmitting} className="w-full mt-2">
-            Update Password
+          <PrimaryButton type="submit" size="lg" isLoading={isSubmitting} className="mt-1 w-full">
+            Update password
           </PrimaryButton>
         </form>
-      </AuthShell>
+    </AuthShell>
   )
 }

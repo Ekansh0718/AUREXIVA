@@ -3,14 +3,14 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AuthShell } from '@/components/auth/AuthShell'
+import { AuthShell, authLink, FormError } from '@/components/auth/AuthShell'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton } from '@/components/ui/Button'
 import { supabase } from '@/lib/supabase'
 
 const loginSchema = z.object({
-  email: z.string().min(1, 'Email is required').email('Invalid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  email: z.string().min(1, 'Enter your email address').email('Enter a valid email address'),
+  password: z.string().min(1, 'Enter your password'),
 })
 
 type LoginFields = z.infer<typeof loginSchema>
@@ -48,60 +48,43 @@ export const Login: React.FC = () => {
   }
 
   return (
-    <AuthShell>
-        <div className="flex flex-col gap-1.5 mb-6">
-          <h1 className="text-h1 font-semibold text-primary">Sign In</h1>
-          <p className="text-[14px] text-secondary">
-            Enter your credentials to access your account.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-          {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-xl px-3.5 py-2.5">
-              {formError}
-            </p>
-          )}
-
+    <AuthShell
+      title="Welcome back"
+      description="Sign in to track your orders and check out faster."
+      footer={
+        <>
+          New to Aurexiva? <Link to="/register" className={authLink}>Create an account</Link>
+        </>
+      }
+    >
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+          <FormError message={formError} />
           <Input
-            label="Email Address"
+            label="Email address"
             type="email"
+            autoComplete="email"
             placeholder="name@example.com"
             error={errors.email?.message}
             disabled={isSubmitting}
             {...register('email')}
           />
-
-          <div className="flex flex-col gap-1">
-            <div className="flex justify-between items-center mb-1 select-none">
-              <label htmlFor="login-password" className="text-[13px] font-medium">
-                Password
-              </label>
-              <Link to="/forgot-password" className="text-[14px] text-secondary/80 hover:text-primary transition-colors">
+          <Input
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            labelAction={
+              <Link to="/forgot-password" className="text-[13px] text-secondary hover:text-primary">
                 Forgot password?
               </Link>
-            </div>
-            <Input
-              id="login-password"
-              type="password"
-              placeholder="••••••••"
-              error={errors.password?.message}
-              disabled={isSubmitting}
-              {...register('password')}
-            />
-          </div>
-
-          <PrimaryButton type="submit" isLoading={isSubmitting} className="w-full mt-2">
-            Continue
+            }
+            error={errors.password?.message}
+            disabled={isSubmitting}
+            {...register('password')}
+          />
+          <PrimaryButton type="submit" size="lg" isLoading={isSubmitting} className="mt-1 w-full">
+            Sign in
           </PrimaryButton>
         </form>
-
-        <p className="mt-6 text-center text-[14px] text-secondary font-medium">
-          New to Aurexiva Products?{' '}
-          <Link to="/register" className="text-primary hover:text-accent font-semibold underline transition-colors">
-            Create account
-          </Link>
-        </p>
-      </AuthShell>
+    </AuthShell>
   )
 }
