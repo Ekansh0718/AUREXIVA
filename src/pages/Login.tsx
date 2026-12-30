@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Container } from '@/components/common/Container'
+import { AuthShell } from '@/components/auth/AuthShell'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton } from '@/components/ui/Button'
 import { supabase } from '@/lib/supabase'
@@ -48,18 +48,17 @@ export const Login: React.FC = () => {
   }
 
   return (
-    <Container className="py-16 sm:py-20 flex justify-center text-left">
-      <div className="w-full max-w-md border-2 border-primary bg-card p-8 sm:p-10 rounded-[32px] shadow-[8px_8px_0_0_var(--color-sun)] transition-all duration-300">
-        <div className="flex flex-col gap-2 mb-8">
-          <h1 className="text-h3 font-medium tracking-tight text-primary">Sign In</h1>
-          <p className="text-xs text-secondary">
+    <AuthShell>
+        <div className="flex flex-col gap-1.5 mb-6">
+          <h1 className="text-h1 font-semibold text-primary">Sign In</h1>
+          <p className="text-[14px] text-secondary">
             Enter your credentials to access your account.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-2xl px-3.5 py-2.5">
+            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-xl px-3.5 py-2.5">
               {formError}
             </p>
           )}
@@ -75,14 +74,15 @@ export const Login: React.FC = () => {
 
           <div className="flex flex-col gap-1">
             <div className="flex justify-between items-center mb-1 select-none">
-              <span className="text-xs font-semibold tracking-wider text-primary uppercase">
+              <label htmlFor="login-password" className="text-[13px] font-medium">
                 Password
-              </span>
-              <Link to="/forgot-password" className="text-xs text-secondary/80 hover:text-primary transition-colors">
+              </label>
+              <Link to="/forgot-password" className="text-[14px] text-secondary/80 hover:text-primary transition-colors">
                 Forgot password?
               </Link>
             </div>
             <Input
+              id="login-password"
               type="password"
               placeholder="••••••••"
               error={errors.password?.message}
@@ -96,13 +96,12 @@ export const Login: React.FC = () => {
           </PrimaryButton>
         </form>
 
-        <p className="mt-6 text-center text-xs text-secondary font-medium">
+        <p className="mt-6 text-center text-[14px] text-secondary font-medium">
           New to Aurexiva Products?{' '}
           <Link to="/register" className="text-primary hover:text-accent font-semibold underline transition-colors">
             Create account
           </Link>
         </p>
-      </div>
-    </Container>
+      </AuthShell>
   )
 }

@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { MailCheck } from 'lucide-react'
-import { Container } from '@/components/common/Container'
+import { AuthShell } from '@/components/auth/AuthShell'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton } from '@/components/ui/Button'
 import { supabase } from '@/lib/supabase'
@@ -63,35 +63,32 @@ export const Register: React.FC = () => {
 
   if (submittedEmail) {
     return (
-      <Container className="py-16 sm:py-20 flex justify-center text-left">
-        <div className="w-full max-w-md border-2 border-primary bg-card p-8 sm:p-10 rounded-[32px] shadow-[8px_8px_0_0_var(--color-sun)] text-center flex flex-col items-center gap-4">
+      <AuthShell className="text-center flex flex-col items-center gap-4">
           <MailCheck className="h-10 w-10 text-accent" />
-          <h1 className="text-h3 font-medium tracking-tight text-primary">Check your inbox</h1>
-          <p className="text-xs text-secondary leading-relaxed">
+          <h1 className="text-h1 font-semibold text-primary">Check your inbox</h1>
+          <p className="text-[14px] text-secondary leading-relaxed">
             We sent a verification link to <span className="font-semibold text-primary">{submittedEmail}</span>.
             Confirm your email, then sign in to continue.
           </p>
           <Link to="/login" className="mt-2 text-xs font-semibold text-accent underline hover:text-accent/80 transition-colors">
             Go to Sign In
           </Link>
-        </div>
-      </Container>
+        </AuthShell>
     )
   }
 
   return (
-    <Container className="py-16 sm:py-20 flex justify-center text-left">
-      <div className="w-full max-w-md border-2 border-primary bg-card p-8 sm:p-10 rounded-[32px] shadow-[8px_8px_0_0_var(--color-sun)] transition-all duration-300">
-        <div className="flex flex-col gap-2 mb-8">
-          <h1 className="text-h3 font-medium tracking-tight text-primary">Create Account</h1>
-          <p className="text-xs text-secondary">
+    <AuthShell>
+        <div className="flex flex-col gap-1.5 mb-6">
+          <h1 className="text-h1 font-semibold text-primary">Create Account</h1>
+          <p className="text-[14px] text-secondary">
             Sign up to track orders, save items, and speed up checkout on Aurexiva Products.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-2xl px-3.5 py-2.5">
+            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-xl px-3.5 py-2.5">
               {formError}
             </p>
           )}
@@ -137,13 +134,12 @@ export const Register: React.FC = () => {
           </PrimaryButton>
         </form>
 
-        <p className="mt-6 text-center text-xs text-secondary font-medium">
+        <p className="mt-6 text-center text-[14px] text-secondary font-medium">
           Already have an account?{' '}
           <Link to="/login" className="text-primary hover:text-accent font-semibold underline transition-colors">
             Sign in
           </Link>
         </p>
-      </div>
-    </Container>
+      </AuthShell>
   )
 }

@@ -126,7 +126,7 @@ export const AddProducts: React.FC = () => {
       <Container className="py-24 text-center">
         <h2 className="text-h2 font-medium text-primary">Not Authorized</h2>
         <p className="mt-2 text-secondary">This page is restricted to store administrators.</p>
-        <Link to="/" className="mt-6 inline-flex text-xs font-bold uppercase tracking-wider text-primary underline">
+        <Link to="/" className="mt-6 inline-flex text-[13px] font-semibold text-primary underline">
           Back to Home
         </Link>
       </Container>
@@ -134,20 +134,20 @@ export const AddProducts: React.FC = () => {
   }
 
   return (
-    <Container className="py-12 sm:py-16 text-left">
+    <Container className="py-8 sm:py-10 text-left">
       <SectionTitle
         title="Bulk Add Products"
         subtitle="Internal tool — add several products at once. Not visible to customers."
       />
 
       {successCount !== null && (
-        <div className="mt-6 flex items-center gap-2 text-sm font-medium text-success bg-success/5 border border-success/20 rounded-sm px-4 py-3">
+        <div className="mt-6 flex items-center gap-2 text-sm font-medium text-success bg-success/5 border border-success/20 rounded-xl px-4 py-3">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           Saved {successCount} product{successCount === 1 ? '' : 's'} successfully.
         </div>
       )}
       {error && (
-        <div className="mt-6 text-sm font-medium text-error bg-error/5 border border-error/20 rounded-sm px-4 py-3">
+        <div className="mt-6 text-sm font-medium text-error bg-error/5 border border-error/20 rounded-xl px-4 py-3">
           {error}
         </div>
       )}
@@ -156,7 +156,7 @@ export const AddProducts: React.FC = () => {
         {rows.map((row, index) => (
           <div key={row.key} className="bg-white border border-border-custom rounded-premium p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-secondary">Product {index + 1}</span>
+              <span className="text-[13px] font-semibold text-secondary">Product {index + 1}</span>
               {rows.length > 1 && (
                 <button
                   onClick={() => removeRow(row.key)}
@@ -170,11 +170,11 @@ export const AddProducts: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium tracking-wider text-primary uppercase">Category</label>
+                <label className="text-[13px] font-medium">Category</label>
                 <select
                   value={row.categoryId}
                   onChange={(e) => updateRow(row.key, { categoryId: e.target.value })}
-                  className="flex w-full border border-border-custom bg-white px-3.5 py-2.5 text-body rounded-sm focus:outline-none focus:border-primary"
+                  className="flex w-full border border-border-custom bg-white px-3.5 py-2.5 text-body rounded-xl focus:outline-none focus:border-primary"
                 >
                   <option value="">Select category…</option>
                   {categories.map((cat) => (
@@ -219,7 +219,7 @@ export const AddProducts: React.FC = () => {
             />
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium tracking-wider text-primary uppercase">
+              <label className="text-[13px] font-medium">
                 Image URLs (one per line, or comma-separated)
               </label>
               <textarea
@@ -227,14 +227,14 @@ export const AddProducts: React.FC = () => {
                 onChange={(e) => updateRow(row.key, { images: e.target.value })}
                 rows={2}
                 placeholder="https://.../photo1.jpg"
-                className="flex w-full border border-border-custom bg-white px-3.5 py-2.5 text-body rounded-sm focus:outline-none focus:border-primary resize-y"
+                className="flex w-full border border-border-custom bg-white px-3.5 py-2.5 text-body rounded-xl focus:outline-none focus:border-primary resize-y"
               />
               {parseList(row.images).length > 0 && (
                 <div className="flex gap-2 flex-wrap mt-1">
                   {parseList(row.images).map((url, i) => (
                     <div
                       key={`${url}-${i}`}
-                      className="relative h-16 w-16 rounded-sm overflow-hidden border border-border-custom bg-background"
+                      className="relative h-16 w-16 rounded-xl overflow-hidden border border-border-custom bg-background"
                     >
                       <img
                         src={url}

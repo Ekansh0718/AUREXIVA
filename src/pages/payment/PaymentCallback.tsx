@@ -75,7 +75,7 @@ export const PaymentCallback: React.FC = () => {
       <Container className="py-24 text-center">
         <h2 className="text-h2 font-medium text-primary">Missing Order Reference</h2>
         <p className="mt-2 text-secondary">This payment callback link is invalid.</p>
-        <Link to="/cart" className="mt-6 inline-flex text-xs font-bold uppercase tracking-wider text-primary underline">
+        <Link to="/cart" className="mt-6 inline-flex text-[13px] font-semibold text-primary underline">
           Back to Cart
         </Link>
       </Container>

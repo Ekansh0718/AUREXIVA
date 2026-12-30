@@ -1,203 +1,194 @@
 import React, { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ShoppingBag, User, Menu, X, Search, LogOut } from 'lucide-react'
+import { Menu, Search, ShoppingBag, User } from 'lucide-react'
 import { AurexivaLogo } from '@/components/common/AurexivaLogo'
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { useScroll } from '@/hooks/useScroll'
 import { useAuth } from '@/context/AuthContext'
 import { useCart } from '@/context/CartContext'
 import { cn } from '@/utils/cn'
 
+const SearchForm: React.FC<{ className?: string; onDone?: () => void }> = ({ className, onDone }) => {
+  const [query, setQuery] = useState('')
+  const navigate = useNavigate()
+  return (
+    <form
+      role="search"
+      className={cn('relative', className)}
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!query.trim()) return
+        navigate(`/products?search=${encodeURIComponent(query.trim())}`)
+        setQuery('')
+        onDone?.()
+      }}
+    >
+      <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary" />
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search"
+        aria-label="Search products"
+        className="h-10 w-full rounded-full border border-transparent bg-tile pl-10 pr-4 text-[14px] placeholder:text-secondary hover:bg-border-custom focus:border-primary focus:bg-card focus:outline-none"
+      />
+    </form>
+  )
+}
+
 export const Navbar: React.FC = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const isScrolled = useScroll(10)
   const { user, profile, signOut } = useAuth()
-  const { totalCount } = useCart()
+  const { totalCount, openDrawer } = useCart()
+  const closeMenu = () => setIsMenuOpen(false)
+
+  const links = [
+    { name: 'Wardrobe', path: '/' },
+    { name: 'Clothing', path: '/products?category=clothing' },
+    { name: 'Footwear', path: '/products?category=footwear' },
+    { name: 'Bags', path: '/products?category=bags' },
+    { name: 'Electronics', path: '/products?category=electronics' },
+  ]
+  const utilityLinks = [
+    { name: 'Bulk orders', path: '/bulk-order' },
+    { name: 'Track order', path: '/orders' },
+    { name: 'Help', path: '/contact' },
+    ...(profile?.is_admin ? [{ name: 'Admin', path: '/admin/orders' }] : []),
+  ]
+
+  const isActive = (path: string) => {
+    if (!path.startsWith('/products')) return location.pathname === path
+    return (
+      location.pathname === '/products' &&
+      new URLSearchParams(location.search).get('category') === new URLSearchParams(path.split('?')[1]).get('category')
+    )
+  }
 
   const handleLogout = async () => {
     await signOut()
-    setIsMobileMenuOpen(false)
+    closeMenu()
     navigate('/')
-  }
-
-  const categories = [
-    { name: 'Home', path: '/' },
-    { name: 'Footwear', path: '/products?category=footwear' },
-    { name: 'Clothing', path: '/products?category=clothing' },
-    { name: 'Electronics', path: '/products?category=electronics' },
-    { name: 'Bags', path: '/products?category=bags' },
-    { name: 'Bulk Order', path: '/bulk-order' },
-    ...(profile?.is_admin ? [{ name: 'Admin Orders', path: '/admin/orders' }] : []),
-  ]
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (searchQuery.trim()) {
-      navigate(`/products?search=${encodeURIComponent(searchQuery)}`)
-      setIsMobileMenuOpen(false)
-    }
-  }
-
-  // Parameter-aware active route checking so each category pill highlights correctly
-  const isLinkActive = (path: string) => {
-    if (path === '/') {
-      return location.pathname === '/'
-    }
-    if (!path.startsWith('/products')) {
-      return location.pathname === path
-    }
-    if (location.pathname === '/products') {
-      const searchParams = new URLSearchParams(location.search)
-      const category = searchParams.get('category')
-      const targetParams = new URLSearchParams(path.split('?')[1] || '')
-      const targetCategory = targetParams.get('category')
-      return category === targetCategory
-    }
-    return false
   }
 
   return (
     <>
-      {/* Floating pill navigation. The wrapper ignores pointer events so the
-          page stays clickable around the pill. */}
-      <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-        <div
-          className={cn(
-            'pointer-events-auto mx-auto flex h-[60px] max-w-[1180px] items-center justify-between gap-2 rounded-full bg-primary pl-4 pr-2 sm:gap-4 sm:pl-5 sm:pr-2.5 transition-all duration-300',
-            isScrolled ? 'shadow-[0_18px_40px_-14px_rgba(22,19,14,0.55)]' : 'shadow-[0_8px_24px_-12px_rgba(22,19,14,0.35)]'
-          )}
-        >
-          <Link to="/" className="inline-flex shrink-0 transition-opacity duration-300 hover:opacity-80">
-            <AurexivaLogo iconClassName="h-7" textClassName="text-[14px]" />
+      <div className="hidden bg-tile lg:block">
+        <div className="mx-auto flex h-8 max-w-[1400px] items-center justify-between px-8 text-[12px] text-secondary">
+          <span>Free shipping on orders over ₹800</span>
+          <nav aria-label="Help and account" className="flex items-center divide-x divide-[#d3d2d8]">
+            {utilityLinks.map((link) => (
+              <Link key={link.name} to={link.path} className="px-3 leading-none hover:text-primary">
+                {link.name}
+              </Link>
+            ))}
+            <Link to={user ? '/profile' : '/login'} className="pl-3 leading-none hover:text-primary">
+              {user ? 'Account' : 'Sign in'}
+            </Link>
+          </nav>
+        </div>
+      </div>
+
+      <header
+        className={cn(
+          'sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md',
+          isScrolled ? 'border-border-custom' : 'border-transparent'
+        )}
+      >
+        <div className="mx-auto grid h-14 max-w-[1400px] grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 lg:h-16 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+          <Link to="/" aria-label="Aurexiva home" className="justify-self-start">
+            <AurexivaLogo />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full bg-white/[0.07] p-1">
-            {categories.map((cat) => {
-              const active = isLinkActive(cat.path)
-              return (
-                <Link
-                  key={cat.name}
-                  to={cat.path}
-                  className={cn(
-                    'rounded-full px-2 py-2 text-[11px] font-semibold uppercase tracking-normal xl:px-3 xl:text-[12px] xl:tracking-[0.08em] whitespace-nowrap select-none transition-all duration-300',
-                    active ? 'bg-white text-primary' : 'text-white/65 hover:text-white'
-                  )}
-                >
-                  {cat.name}
-                </Link>
-              )
-            })}
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+            {links.map((link) => (
+              <Link
+                key={link.name}
+                to={link.path}
+                aria-current={isActive(link.path) ? 'page' : undefined}
+                className={cn(
+                  'border-b-2 py-1 text-[14px] font-medium',
+                  isActive(link.path) ? 'border-primary' : 'border-transparent text-secondary hover:text-primary'
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => navigate('/products')}
-              className="hidden h-10 w-10 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white cursor-pointer sm:grid"
-              aria-label="Search Catalog"
-            >
-              <Search className="h-[18px] w-[18px]" strokeWidth={1.75} />
-            </button>
-
+          <div className="flex items-center gap-1 justify-self-end">
+            <SearchForm className="mr-1 hidden w-44 md:block xl:w-52" />
             <Link
               to={user ? '/profile' : '/login'}
-              className="grid h-10 w-10 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"
-              aria-label={user ? 'Profile' : 'Sign In'}
+              aria-label={user ? 'Account' : 'Sign in'}
+              className="hidden h-10 w-10 place-items-center rounded-full hover:bg-tile sm:grid"
             >
-              <User className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              <User className="h-[19px] w-[19px]" strokeWidth={1.75} />
             </Link>
-
-            <Link
-              to="/cart"
-              className="relative ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-sun pl-3.5 pr-4 text-[13px] font-bold text-primary hover:bg-white"
-              aria-label="Cart"
-            >
-              <ShoppingBag className="h-[17px] w-[17px]" strokeWidth={2} />
-              <span className="hidden sm:inline">Bag</span>
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-[11px] font-bold text-white">
-                {totalCount > 9 ? '9+' : totalCount}
-              </span>
-            </Link>
-
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="ml-1 grid h-10 w-10 place-items-center rounded-full text-white/85 hover:bg-white/10 lg:hidden cursor-pointer"
-              aria-label="Toggle Menu"
+              type="button"
+              onClick={openDrawer}
+              aria-label={`Bag, ${totalCount} ${totalCount === 1 ? 'item' : 'items'}`}
+              className="relative grid h-10 w-10 cursor-pointer place-items-center rounded-full hover:bg-tile"
             >
-              {isMobileMenuOpen ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Menu className="h-5 w-5" strokeWidth={1.75} />}
+              <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.75} />
+              {totalCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-white">
+                  {totalCount > 9 ? '9+' : totalCount}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(true)}
+              aria-label="Open menu"
+              className="grid h-10 w-10 cursor-pointer place-items-center rounded-full hover:bg-tile lg:hidden"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile drawer — rendered outside <header> so its fixed positioning is
-          measured against the viewport, not the sticky header. */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-x-3 top-[84px] bottom-3 z-40 flex flex-col rounded-[32px] bg-primary p-6 shadow-2xl animate-fadeIn lg:hidden">
-          <form onSubmit={handleSearchSubmit} className="relative w-full mb-8">
-            <input
-              type="text"
-              placeholder="Search catalog..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-full border border-white/15 bg-white/5 py-3 pl-11 pr-4 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-sun"
-            />
-            <Search className="absolute left-4 top-3.5 h-4 w-4 text-white/40" strokeWidth={1.75} />
-          </form>
-
-          <nav className="flex flex-col gap-2 text-left">
-            <span className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-white/40 select-none">
-              Browse
-            </span>
-            {categories.map((cat) => {
-              const active = isLinkActive(cat.path)
-              return (
-                <Link
-                  key={cat.name}
-                  to={cat.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    'font-display text-3xl font-extrabold tracking-tight py-1 transition-colors duration-200',
-                    active ? 'text-sun' : 'text-white/80 hover:text-white'
-                  )}
-                >
-                  {cat.name}
-                </Link>
-              )
-            })}
-          </nav>
-
-          <div className="mt-auto flex flex-col gap-3">
-            {user ? (
-              <>
-                <Link
-                  to="/profile"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full rounded-full bg-white py-3 text-center text-sm font-bold text-primary"
-                >
-                  My Account
-                </Link>
-                <button
-                  onClick={handleLogout}
-                  className="w-full flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white/60 hover:text-white cursor-pointer"
-                >
-                  <LogOut className="h-4 w-4" strokeWidth={1.75} />
-                  Log Out
-                </button>
-              </>
-            ) : (
+      <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+        <SheetContent aria-describedby={undefined} className="w-[min(100vw,360px)] gap-0 overflow-y-auto px-5 pb-6 sm:max-w-none">
+          <SheetTitle className="flex h-14 shrink-0 items-center text-[15px]">Menu</SheetTitle>
+          <SearchForm onDone={closeMenu} />
+          <nav aria-label="Menu" className="mt-4 flex flex-col">
+            {links.map((link) => (
               <Link
-                to="/login"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full rounded-full bg-white py-3 text-center text-sm font-bold text-primary"
+                key={link.name}
+                to={link.path}
+                onClick={closeMenu}
+                className="border-b border-border-custom py-3 font-display text-[20px] font-semibold tracking-[-0.02em]"
               >
-                Sign In
+                {link.name}
               </Link>
+            ))}
+            {utilityLinks.map((link, i) => (
+              <Link key={link.name} to={link.path} onClick={closeMenu} className={cn('py-2 text-[14px] text-secondary', i === 0 && 'mt-3')}>
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-auto flex flex-col gap-2 pt-6">
+            <Link
+              to={user ? '/profile' : '/login'}
+              onClick={closeMenu}
+              className="grid h-11 place-items-center rounded-full bg-primary text-[14px] font-medium text-white"
+            >
+              {user ? 'My account' : 'Sign in'}
+            </Link>
+            {user && (
+              <button type="button" onClick={handleLogout} className="h-10 cursor-pointer text-[14px] text-secondary hover:text-primary">
+                Log out
+              </button>
             )}
           </div>
-        </div>
-      )}
+        </SheetContent>
+      </Sheet>
     </>
   )
 }

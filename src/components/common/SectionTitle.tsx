@@ -17,18 +17,18 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({
   return (
     <div
       className={cn(
-        'mb-8 sm:mb-12 flex flex-col gap-2',
+        'mb-6 flex flex-col gap-1.5',
         align === 'center' && 'items-center text-center',
         align === 'right' && 'items-end text-right',
         className
       )}
       {...props}
     >
-      <h2 className="text-h2 font-extrabold tracking-tighter text-primary">
+      <h1 className="text-h1 font-semibold text-primary">
         {title}
-      </h2>
+      </h1>
       {subtitle && (
-        <p className="text-small sm:text-body text-secondary max-w-xl font-normal leading-relaxed">
+        <p className="max-w-xl text-small leading-relaxed text-secondary">
           {subtitle}
         </p>
       )}

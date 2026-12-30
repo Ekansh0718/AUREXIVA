@@ -1,79 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* Typography: a playful, heavy display grotesque paired with a clean body face */
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* One family, tight at display sizes (see the rail reference in /refrence-ui) */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Tailwind v4 reads font sizes from the --text-* namespace (text-h1, text-body, ...) */
-  --text-display: 4rem;
-  --text-h1: clamp(2.5rem, 6vw, 4.25rem);
-  --text-h1--line-height: 0.98;
-  --text-h2: clamp(2rem, 4vw, 3rem);
-  --text-h2--line-height: 1.02;
-  --text-h3: 1.5rem;
-  --text-h4: 1.125rem;
-  --text-body: 1.0625rem;
-  --text-small: 0.9375rem;
-  --text-btn: 1rem;
-  --text-xs: 0.75rem;
+  --text-display: clamp(2rem, 4vw, 2.75rem);
+  --text-h1: clamp(1.5rem, 2.6vw, 2rem);
+  --text-h1--line-height: 1.12;
+  --text-h2: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.25rem;
+  --text-h4: 1rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.875rem;
+  --text-btn: 0.875rem;
+  --text-xs: 0.8125rem;
 
-  /* Warm cream canvas + ink, with bold colour fields (see /refrence-ui) */
-  --color-background: #FBF5E6;
-  --color-primary: #16130E;
-  --color-secondary: #6B6355;
-  --color-border-custom: #E8DDC4;
-  --color-accent: #F2542D;
-  --color-card: #FFFDF7;
-  --color-success: #138A4B;
-  --color-error: #D92D20;
-
-  /* Colour fields used on category tiles, product tiles and promo bands */
-  --color-sun: #FFC21A;
-  --color-sky: #5CC0F5;
-  --color-blush: #FF9DC6;
-  --color-coral: #FF7A59;
-  --color-mint: #7EDDB4;
-  --color-cream-deep: #F4EAD0;
+  /* Showroom white, ink, and one warm wood note taken from the hangers */
+  --color-background: #FCFBFD;
+  --color-primary: #111113;
+  --color-secondary: #66666E;
+  --color-border-custom: #E6E6E8;
+  --color-accent: #8A5638;
+  --color-card: #FFFFFF;
+  --color-success: #147A46;
+  --color-error: #C4281C;
+  --color-tile: #F5F5F5;
 
   --transition-premium: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
   --animate-pulse-slow: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-spin-slow: spin 18s linear infinite;
 
-  --shadow-premium: 0 12px 30px -12px rgba(22, 19, 14, 0.12);
-  --shadow-premium-hover: 0 22px 44px -16px rgba(22, 19, 14, 0.22);
-  --shadow-pop: 0 6px 0 0 rgba(22, 19, 14, 1);
+  --shadow-premium: 0 8px 24px -14px rgba(17, 17, 19, 0.16);
+  --shadow-premium-hover: 0 18px 40px -20px rgba(17, 17, 19, 0.28);
 
-  --radius-premium: 28px;
-  --radius-frame: 40px;
+  --radius-premium: 16px;
+  --radius-frame: 20px;
 
   /* shadcn/ui primitive tokens mapped onto the palette so Radix-based
      components (Dialog, Select, Sheet, ...) inherit the same look. */
   --radius: 0.875rem;
   --color-border: var(--color-border-custom);
   --color-input: var(--color-border-custom);
-  --color-ring: var(--color-accent);
+  --color-ring: var(--color-primary);
   --color-primary-foreground: #FFFFFF;
   --color-secondary-foreground: var(--color-primary);
   --color-accent-foreground: #FFFFFF;
   --color-destructive: var(--color-error);
   --color-destructive-foreground: #FFFFFF;
-  --color-muted: var(--color-cream-deep);
+  --color-muted: var(--color-tile);
   --color-muted-foreground: var(--color-secondary);
   --color-popover: var(--color-card);
   --color-popover-foreground: var(--color-primary);
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
 }
 
 @layer base {
@@ -88,43 +67,57 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
-    background: var(--color-sun);
-    color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
   }
 
-  button, input, select, textarea, a, img {
-    transition: var(--transition-premium);
+  button, input, select, textarea, a {
+    transition: color 200ms, background-color 200ms, border-color 200ms, opacity 200ms, box-shadow 200ms;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  /* Faint perspective-grid floor from the cream hero reference */
-  .bg-grid-cream {
-    background-image:
-      linear-gradient(to right, rgba(22, 19, 14, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(22, 19, 14, 0.06) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 78%);
-  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
 
-  .font-display {
-    font-family: var(--font-display);
-  }
+/* Wardrobe headline and caption */
+@keyframes rail-word { from { opacity: 0; filter: blur(10px); transform: translateY(8px); } }
+.rail-word { display: inline-block; white-space: pre; animation: rail-word 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes rail-caption { from { opacity: 0; transform: translateY(5px); } }
+.rail-caption { animation: rail-caption 260ms ease-out; }
 
-  @media (prefers-reduced-motion: reduce) {
-    .animate-marquee, .animate-float, .animate-spin-slow {
-      animation: none;
-    }
+/* Dialog / Sheet / Select enter and exit (Radix waits for these to finish). */
+@keyframes ui-fade { from { opacity: 0; } }
+@keyframes ui-slide-right { from { transform: translateX(100%); } }
+@keyframes ui-fade-out { to { opacity: 0; } }
+@keyframes ui-slide-right-out { to { transform: translateX(100%); } }
+[data-slot$="-overlay"][data-state="open"],
+[data-slot="dialog-content"][data-state="open"] { animation: ui-fade 240ms ease-out; }
+[data-slot$="-overlay"][data-state="closed"],
+[data-slot="dialog-content"][data-state="closed"] { animation: ui-fade-out 200ms ease-in forwards; }
+[data-slot="sheet-content"][data-state="open"] { animation: ui-slide-right 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+[data-slot="sheet-content"][data-state="closed"] { animation: ui-slide-right-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

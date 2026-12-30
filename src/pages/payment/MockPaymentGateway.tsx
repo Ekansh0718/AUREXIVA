@@ -31,13 +31,13 @@ export const MockPaymentGateway: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-[#111111] flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white rounded-premium p-8 flex flex-col gap-6">
-        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-secondary/70 border border-dashed border-border-custom rounded-sm px-3 py-2 select-none">
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-secondary/70 border border-dashed border-border-custom rounded-xl px-3 py-2 select-none">
           <ShieldAlert className="h-4 w-4 shrink-0" />
           Simulated Payment Gateway — no real transaction occurs here
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-secondary">Amount Due</p>
+          <p className="text-[13px] font-semibold text-secondary">Amount Due</p>
           <p className="mt-1 text-h2 font-bold text-primary">{formatPrice(amount)} <span className="text-body font-medium text-secondary">{currency}</span></p>
         </div>
 

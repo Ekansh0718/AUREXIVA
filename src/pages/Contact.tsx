@@ -8,38 +8,38 @@ export const Contact: React.FC = () => {
   usePageMeta('Contact Us', 'Get in touch with the Aurexiva support team.')
 
   return (
-    <Container className="py-12 sm:py-16 text-left max-w-3xl">
-      <SectionTitle title="Contact Us" subtitle="We're here to help with orders, returns, or anything else." />
+    <Container className="py-8 sm:py-10 text-left max-w-[960px]">
+      <SectionTitle title="Contact us" subtitle="We're here to help with orders, returns, or anything else." />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="flex items-start gap-4 bg-white border border-border-custom p-6 rounded-premium">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="flex items-start gap-4 bg-white border border-border-custom p-5 rounded-premium">
           <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Email</p>
-            <p className="text-sm text-secondary">costomercareaurexiva@gmail.com</p>
+            <p className="text-[13px] font-semibold text-primary ">Email</p>
+            <a href="mailto:costomercareaurexiva@gmail.com" className="break-all text-sm text-secondary underline underline-offset-2 hover:text-primary">costomercareaurexiva@gmail.com</a>
           </div>
         </div>
 
-        <div className="flex items-start gap-4 bg-white border border-border-custom p-6 rounded-premium">
+        <div className="flex items-start gap-4 bg-white border border-border-custom p-5 rounded-premium">
           <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Phone</p>
-            <p className="text-sm text-secondary">+91 87892 23990</p>
+            <p className="text-[13px] font-semibold text-primary ">Phone</p>
+            <a href="tel:+918789223990" className="text-sm text-secondary underline underline-offset-2 hover:text-primary">+91 87892 23990</a>
           </div>
         </div>
 
-        <div className="flex items-start gap-4 bg-white border border-border-custom p-6 rounded-premium">
+        <div className="flex items-start gap-4 bg-white border border-border-custom p-5 rounded-premium">
           <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Support Hours</p>
+            <p className="text-[13px] font-semibold text-primary ">Support Hours</p>
             <p className="text-sm text-secondary">Monday–Friday, 10am–2pm</p>
           </div>
         </div>
 
-        <div className="flex items-start gap-4 bg-white border border-border-custom p-6 rounded-premium">
+        <div className="flex items-start gap-4 bg-white border border-border-custom p-5 rounded-premium">
           <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Registered Office</p>
+            <p className="text-[13px] font-semibold text-primary ">Registered Office</p>
             <address className="not-italic text-sm text-secondary leading-relaxed">
               Chainpur Mobarakpur, Siwan, Bihar 841203, India
             </address>

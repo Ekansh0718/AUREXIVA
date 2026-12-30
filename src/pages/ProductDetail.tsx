@@ -1,12 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, ShieldCheck, Truck, RefreshCw } from 'lucide-react'
+import { Banknote, ChevronRight, RefreshCw, Truck } from 'lucide-react'
 import { Container } from '@/components/common/Container'
 import { PrimaryButton } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton'
 import { ProductCard } from '@/components/product/ProductCard'
 import { useProduct, useRelatedProducts } from '@/hooks/useCatalog'
+import { OptionPills } from '@/components/product/OptionPills'
+import { useAddToBag } from '@/hooks/useAddToBag'
+import type { Product } from '@/types'
+import { cn } from '@/utils/cn'
+import { FREE_SHIPPING_THRESHOLD } from '@/utils/shipping'
+import { isCutout, productGallery } from '@/utils/wardrobe'
 import { useCart } from '@/context/CartContext'
 import { formatPrice } from '@/utils/format'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -15,27 +21,17 @@ export const ProductDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()
   const { data: product, isLoading, isFetched } = useProduct(slug)
   const { data: relatedProducts = [] } = useRelatedProducts(product?.categoryId, product?.id)
-  const { addItem } = useCart()
 
   usePageMeta(
     product?.name ?? 'Product',
     product ? `${product.name} — ${formatPrice(product.price)}. ${product.description ?? ''}`.trim() : undefined
   )
 
-  const [selectedSize, setSelectedSize] = useState('')
-  const [selectedColor, setSelectedColor] = useState('')
-  const [isAdding, setIsAdding] = useState(false)
-  const [activeImageIndex, setActiveImageIndex] = useState(0)
-
-  useEffect(() => {
-    setActiveImageIndex(0)
-  }, [product?.id])
-
   if (isLoading) {
     return (
       <Container className="py-8 sm:py-16 text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          <LoadingSkeleton className="aspect-[4/5] w-full rounded-premium" />
+        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-6 lg:gap-10 items-start">
+          <LoadingSkeleton className="aspect-[16/11] w-full rounded-premium" />
           <div className="flex flex-col gap-4">
             <LoadingSkeleton variant="text" className="h-4 w-24" />
             <LoadingSkeleton variant="text" className="h-10 w-2/3" />
@@ -50,9 +46,9 @@ export const ProductDetail: React.FC = () => {
   if (isFetched && !product) {
     return (
       <Container className="py-24 text-center">
-        <h2 className="text-h2 font-medium text-primary">Product Not Found</h2>
+        <h2 className="text-h1 font-semibold">Product not found</h2>
         <p className="mt-2 text-secondary">The item you are looking for does not exist in our catalog.</p>
-        <Link to="/products" className="mt-6 inline-flex text-xs font-bold uppercase tracking-wider text-primary underline">
+        <Link to="/products" className="mt-6 inline-flex text-[13px] font-semibold text-primary underline">
           Back to Catalog
         </Link>
       </Container>
@@ -61,225 +57,140 @@ export const ProductDetail: React.FC = () => {
 
   if (!product) return null
 
-  const sizes = product.variants
-  const colors = product.colors
-  const galleryImages = product.images.length > 0 ? product.images : [product.image]
-  // Return policy section 3: only electronics are eligible for return.
-  const isNonReturnableCategory = product.categorySlug !== 'electronics'
-
-  const goToImage = (index: number) => {
-    setActiveImageIndex((index + galleryImages.length) % galleryImages.length)
-  }
-
-  const handleAddToCart = async () => {
-    if (sizes.length > 0 && !selectedSize) {
-      alert('Please select a size.')
-      return
-    }
-    if (colors.length > 0 && !selectedColor) {
-      alert('Please select a color.')
-      return
-    }
-    setIsAdding(true)
-    try {
-      await addItem(product, selectedSize || null, selectedColor || null, 1)
-    } finally {
-      setIsAdding(false)
-    }
-  }
-
   return (
-    <Container className="py-8 sm:py-16 text-left">
-      {/* Back button */}
-      <Link
-        to="/products"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-secondary hover:text-primary transition-colors duration-200 mb-4 py-2 select-none"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Back to Catalog
-      </Link>
+    <Container className="pb-12 pt-4 text-left sm:pt-6">
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-[13px] text-secondary">
+        <Link to="/products" className="hover:text-primary">Everything</Link>
+        <ChevronRight className="h-3 w-3" />
+        <Link to={`/products?category=${product.categorySlug}`} className="hover:text-primary">{product.category}</Link>
+      </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-        {/* Left Column: Image Gallery */}
-        <div className="flex flex-col gap-3">
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-card border border-border-custom rounded-[var(--radius-frame)] group">
-            <img
-              src={galleryImages[activeImageIndex]}
-              alt={`${product.name} — image ${activeImageIndex + 1}`}
-              className="h-full w-full object-cover object-center"
-            />
-            {!product.inStock && (
-              <div className="absolute inset-0 bg-background/50 flex items-center justify-center backdrop-blur-[1px] rounded-premium">
-                <Badge variant="secondary" outline>Sold Out</Badge>
-              </div>
-            )}
-
-            {galleryImages.length > 1 && (
-              <>
-                <button
-                  onClick={() => goToImage(activeImageIndex - 1)}
-                  aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 border border-border-custom flex items-center justify-center text-primary opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-white"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => goToImage(activeImageIndex + 1)}
-                  aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-white/90 border border-border-custom flex items-center justify-center text-primary opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 cursor-pointer hover:bg-white"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 select-none">
-                  {galleryImages.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => goToImage(i)}
-                      aria-label={`Go to image ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        i === activeImageIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
-          {galleryImages.length > 1 && (
-            <div className="flex gap-2.5 overflow-x-auto pb-1">
-              {galleryImages.map((img, i) => (
-                <button
-                  key={i}
-                  onClick={() => goToImage(i)}
-                  aria-label={`Show image ${i + 1}`}
-                  className={`relative shrink-0 h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden border-2 transition-all duration-300 cursor-pointer ${
-                    i === activeImageIndex ? 'border-primary' : 'border-border-custom hover:border-secondary'
-                  }`}
-                >
-                  <img src={img} alt={`${product.name} thumbnail ${i + 1}`} className="h-full w-full object-cover object-center" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Right Column: Information */}
-        <div className="flex flex-col gap-6">
-          <div>
-            <span className="inline-flex rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary select-none">
-              {product.category}
-            </span>
-            <h1 className="mt-2 text-h1 font-extrabold tracking-tighter text-primary">
-              {product.name}
-            </h1>
-            <p className="mt-4 inline-flex rounded-full border border-primary px-4 py-1.5 text-h3 font-bold text-primary">
-              {formatPrice(product.price)}
-            </p>
-          </div>
-
-          <div className="border-t border-b border-border-custom py-6">
-            <p className="text-body text-secondary leading-relaxed">
-              {product.description}
-            </p>
-          </div>
-
-          {/* Size Selector */}
-          {sizes.length > 0 && (
-            <div className="flex flex-col gap-3">
-              <div className="flex justify-between items-center text-xs">
-                <span className="font-semibold uppercase tracking-wider text-primary">Select Size</span>
-                <span className="text-secondary/70">Size Guide</span>
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                {sizes.map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => setSelectedSize(size)}
-                    className={`min-h-10 px-4 py-2.5 text-xs font-semibold tracking-wider border rounded-full transition-all duration-300 cursor-pointer ${
-                      selectedSize === size
-                        ? 'border-primary bg-primary text-white'
-                        : 'border-border-custom bg-white text-secondary hover:border-primary hover:text-primary'
-                    }`}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Color Selector */}
-          {colors.length > 0 && (
-            <div className="flex flex-col gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary">Select Color</span>
-              <div className="flex flex-wrap gap-2.5">
-                {colors.map((color) => (
-                  <button
-                    key={color}
-                    onClick={() => setSelectedColor(color)}
-                    className={`min-h-10 px-4 py-2.5 text-xs font-semibold tracking-wider border rounded-full transition-all duration-300 cursor-pointer ${
-                      selectedColor === color
-                        ? 'border-primary bg-primary text-white'
-                        : 'border-border-custom bg-white text-secondary hover:border-primary hover:text-primary'
-                    }`}
-                  >
-                    {color}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Add to Cart Button */}
-          <PrimaryButton
-            size="lg"
-            isLoading={isAdding}
-            onClick={handleAddToCart}
-            disabled={!product.inStock}
-            className="w-full mt-4"
-          >
-            {product.inStock ? 'Add to Bag' : 'Out of Stock'}
-          </PrimaryButton>
-
-          {/* Shipping & Support details */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-border-custom/50 pt-8 text-xs text-secondary font-medium select-none">
-            <div className="flex flex-col gap-2">
-              <Truck className="h-5 w-5 text-primary/75" />
-              <span className="font-bold text-primary">Free Shipping</span>
-              <span>On all orders above ₹800. Courier dispatch.</span>
-            </div>
-            <div className="flex flex-col gap-2">
-              <RefreshCw className="h-5 w-5 text-primary/75" />
-              <span className="font-bold text-primary">
-                {isNonReturnableCategory ? 'Final Sale' : 'Easy Returns'}
-              </span>
-              <span>
-                {isNonReturnableCategory
-                  ? `${product.category}: no returns unless damaged or defective.`
-                  : '5-day hassle-free return policy.'}
-              </span>
-            </div>
-            <div className="flex flex-col gap-2">
-              <ShieldCheck className="h-5 w-5 text-primary/75" />
-              <span className="font-bold text-primary">Quality Assured</span>
-              <span>Handcrafted detailing using certified components.</span>
-            </div>
-          </div>
-        </div>
+      <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+        <Gallery key={product.id} product={product} />
+        <BuyPanel key={`${product.id}-buy`} product={product} />
       </div>
 
-      {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <div className="mt-24">
-          <h2 className="text-h2 font-bold text-primary tracking-tight mb-10">You May Also Like</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <section className="mt-12">
+          <h2 className="mb-4 text-h2 font-semibold">More in {product.category.toLowerCase()}</h2>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4">
             {relatedProducts.map((related) => (
               <ProductCard key={related.id} product={related} />
             ))}
           </div>
-        </div>
+        </section>
       )}
     </Container>
+  )
+}
+
+/** Bento of every picture on desktop, a swipeable strip on phones. */
+const Gallery: React.FC<{ product: Product }> = ({ product }) => {
+  const images = productGallery(product)
+  const [current, setCurrent] = useState(0)
+  // The lead picture takes two columns; an odd one out at the end does too.
+  const spansTwo = (i: number) => i === 0 || (i === images.length - 1 && images.length % 2 === 0)
+
+  return (
+    <div>
+      <div
+        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-3 lg:overflow-visible lg:px-0"
+        onScroll={(e) => {
+          const el = e.currentTarget
+          setCurrent(Math.round((el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)) * (images.length - 1)))
+        }}
+      >
+        {images.map((src, i) => (
+          <div
+            key={`${src}-${i}`}
+            className={cn(
+              'relative aspect-[4/5] max-h-[62svh] shrink-0 snap-center overflow-hidden rounded-premium bg-tile lg:max-h-none lg:w-auto',
+              images.length > 1 ? 'w-[86%] sm:w-[56%]' : 'w-full',
+              spansTwo(i) ? 'lg:col-span-2 lg:aspect-[16/11]' : 'lg:aspect-square'
+            )}
+          >
+            <img
+              src={src}
+              alt={`${product.name}, picture ${i + 1} of ${images.length}`}
+              loading={i < 2 ? 'eager' : 'lazy'}
+              className={cn(
+                'h-full w-full',
+                isCutout(src) ? 'object-contain px-6 pb-6' : spansTwo(i) ? 'object-contain' : 'object-cover'
+              )}
+            />
+            {i === 0 && !product.inStock && <Badge variant="primary" className="absolute left-3 top-3">Sold out</Badge>}
+          </div>
+        ))}
+      </div>
+      {images.length > 1 && (
+        <p className="mt-2 text-center text-[12px] tabular-nums text-secondary lg:hidden" aria-hidden>
+          {current + 1} / {images.length}
+        </p>
+      )}
+    </div>
+  )
+}
+
+const BuyPanel: React.FC<{ product: Product }> = ({ product }) => {
+  const { openDrawer } = useCart()
+  const bag = useAddToBag(product)
+  // Return policy section 3: only electronics are eligible for return.
+  const isReturnable = product.categorySlug === 'electronics'
+
+  const facts = [
+    {
+      icon: Truck,
+      title: product.price > FREE_SHIPPING_THRESHOLD ? 'Ships free' : `Free shipping over ₹${FREE_SHIPPING_THRESHOLD}`,
+      text: 'Usually delivered in 3–7 business days.',
+    },
+    { icon: Banknote, title: 'Cash on delivery', text: 'Pay when it arrives.' },
+    {
+      icon: RefreshCw,
+      title: isReturnable ? '5-day returns' : 'Final sale',
+      text: isReturnable ? 'Unused, in original packaging.' : 'No returns unless damaged or defective.',
+    },
+  ]
+
+  return (
+    <div className="lg:sticky lg:top-20">
+      <h1 className="text-h1 font-semibold">{product.name}</h1>
+      <p className="mt-1.5 text-[17px] font-medium">{formatPrice(product.price)}</p>
+
+      <div className="mt-5 flex flex-col gap-4">
+        <OptionPills label="Size" options={product.variants} value={bag.size} onChange={bag.setSize} />
+        <OptionPills label="Colour" options={product.colors} value={bag.color} onChange={bag.setColor} />
+      </div>
+
+      <PrimaryButton
+        size="lg"
+        className="mt-5 w-full"
+        isLoading={bag.isAdding}
+        disabled={!product.inStock}
+        onClick={async () => {
+          if (await bag.add()) openDrawer()
+        }}
+      >
+        {product.inStock ? 'Add to bag' : 'Sold out'}
+      </PrimaryButton>
+      <p role="alert" className="mt-1.5 min-h-5 text-[13px] text-error">{bag.error}</p>
+
+      {product.description && (
+        <p className="mt-2 whitespace-pre-line border-t border-border-custom pt-4 text-[14px] leading-relaxed text-secondary">
+          {product.description}
+        </p>
+      )}
+
+      <ul className="mt-5 divide-y divide-border-custom rounded-premium border border-border-custom bg-card px-4">
+        {facts.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-start gap-3 py-3">
+            <Icon className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.7} />
+            <span className="text-[13px] leading-snug">
+              <span className="block font-medium">{title}</span>
+              <span className="text-secondary">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

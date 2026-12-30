@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Package, User, LogOut, ChevronRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ChevronRight } from 'lucide-react'
 import { Container } from '@/components/common/Container'
+import { AccountNav } from '@/components/account/AccountNav'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { Badge } from '@/components/ui/Badge'
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton'
@@ -31,8 +32,7 @@ const statusBadge = (order: OrderRecord) => {
 }
 
 export const Orders: React.FC = () => {
-  const { user, signOut } = useAuth()
-  const navigate = useNavigate()
+  const { user } = useAuth()
   const [orders, setOrders] = useState<OrderRecord[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
@@ -43,50 +43,21 @@ export const Orders: React.FC = () => {
       .finally(() => setIsLoading(false))
   }, [user])
 
-  const handleLogout = async () => {
-    await signOut()
-    navigate('/')
-  }
-
   return (
-    <Container className="py-12 sm:py-16 text-left">
-      <SectionTitle title="Order History" subtitle="Track shipments, request return labels, or review your historical transactions." />
+    <Container className="py-8 sm:py-10 text-left">
+      <SectionTitle title="Your orders" subtitle="Status, items and totals for everything you have ordered." />
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12 mt-8 items-start">
-        {/* Sidebar Nav */}
-        <aside className="w-full flex flex-col gap-1 border border-border-custom bg-white p-4 rounded-premium">
-          <Link
-            to="/profile"
-            className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-secondary hover:text-primary hover:bg-background rounded-full transition-colors duration-200"
-          >
-            <User className="h-4 w-4" />
-            Account Details
-          </Link>
-          <Link
-            to="/orders"
-            className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase bg-background text-primary rounded-full transition-colors duration-200"
-          >
-            <Package className="h-4 w-4" />
-            Order History
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-secondary hover:text-error hover:bg-error/5 rounded-full transition-colors duration-200 cursor-pointer text-left w-full"
-          >
-            <LogOut className="h-4 w-4" />
-            Log Out
-          </button>
-        </aside>
+      <AccountNav />
 
         {/* Main Content Area */}
-        <main className="lg:col-span-3 flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
           {isLoading ? (
             [...Array(2)].map((_, i) => <LoadingSkeleton key={i} className="h-28 w-full rounded-premium" />)
           ) : orders.length > 0 ? (
             orders.map((order) => (
               <div
                 key={order.id}
-                className="bg-white border border-border-custom p-6 rounded-premium hover:shadow-premium transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+                className="bg-white border border-border-custom p-4 sm:p-5 rounded-premium flex flex-col sm:flex-row sm:items-center justify-between gap-6"
               >
                 {/* Left side: Order Metadata */}
                 <div className="flex flex-col gap-2">
@@ -115,10 +86,10 @@ export const Orders: React.FC = () => {
                 {/* Right side: Summary and button */}
                 <div className="flex sm:flex-col items-start sm:items-end justify-between sm:justify-center gap-4 pt-4 sm:pt-0 border-t sm:border-t-0 border-border-custom/50">
                   <div className="text-left sm:text-right">
-                    <p className="text-[10px] uppercase font-bold text-secondary tracking-wider">Total Amount</p>
+                    <p className="text-[12px] text-secondary">Total</p>
                     <p className="text-btn font-bold text-primary mt-0.5">{formatPrice(order.total)}</p>
                     {order.orderType === 'wholesale' && (
-                      <p className="mt-0.5 text-[11px] font-semibold text-accent">
+                      <p className="mt-0.5 text-[12px] font-semibold text-accent">
                         Bulk · {formatPrice(order.balanceAmount)} due on delivery
                       </p>
                     )}
@@ -137,13 +108,12 @@ export const Orders: React.FC = () => {
           ) : (
             <div className="py-16 text-center border border-dashed border-border-custom rounded-premium">
               <p className="text-body text-secondary">You haven't placed any orders yet.</p>
-              <Link to="/products" className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-primary underline">
+              <Link to="/products" className="mt-4 inline-block text-[13px] font-semibold text-primary underline">
                 Browse our collections
               </Link>
             </div>
           )}
-        </main>
-      </div>
+        </div>
     </Container>
   )
 }

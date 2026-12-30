@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { User, MapPin, Package, CreditCard, LogOut } from 'lucide-react'
+import { User, MapPin, CreditCard } from 'lucide-react'
 import { Container } from '@/components/common/Container'
+import { AccountNav } from '@/components/account/AccountNav'
 import { SectionTitle } from '@/components/common/SectionTitle'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton, SecondaryButton } from '@/components/ui/Button'
@@ -32,16 +32,10 @@ const formatAddress = (address: Record<string, unknown> | null): string | null =
 }
 
 export const Profile: React.FC = () => {
-  const { user, profile, signOut, refreshProfile } = useAuth()
-  const navigate = useNavigate()
+  const { user, profile, refreshProfile } = useAuth()
   const [isEditingAddress, setIsEditingAddress] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [addressForm, setAddressForm] = useState<AddressFields>(EMPTY_ADDRESS)
-
-  const handleLogout = async () => {
-    await signOut()
-    navigate('/')
-  }
 
   const openAddressEditor = () => {
     const existing = (profile?.default_address as Partial<AddressFields> | null) ?? {}
@@ -72,67 +66,43 @@ export const Profile: React.FC = () => {
   const address = formatAddress(profile?.default_address ?? null)
 
   return (
-    <Container className="py-12 sm:py-16 text-left">
-      <SectionTitle title="Account Profile" subtitle="Manage your personal details, shipping addresses, and order history." />
+    <Container className="py-8 sm:py-10 text-left">
+      <SectionTitle title="Your account" subtitle="Personal details and your default delivery address." />
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12 mt-8 items-start">
-        {/* Sidebar Nav */}
-        <aside className="w-full flex flex-col gap-1 border border-border-custom bg-white p-4 rounded-premium">
-          <Link
-            to="/profile"
-            className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase bg-background text-primary rounded-full transition-colors duration-200"
-          >
-            <User className="h-4 w-4" />
-            Account Details
-          </Link>
-          <Link
-            to="/orders"
-            className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-secondary hover:text-primary hover:bg-background rounded-full transition-colors duration-200"
-          >
-            <Package className="h-4 w-4" />
-            Order History
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-secondary hover:text-error hover:bg-error/5 rounded-full transition-colors duration-200 cursor-pointer text-left w-full"
-          >
-            <LogOut className="h-4 w-4" />
-            Log Out
-          </button>
-        </aside>
+      <AccountNav />
 
         {/* Main Content Area */}
-        <main className="lg:col-span-3 flex flex-col gap-8">
+        <div className="grid gap-3 lg:grid-cols-2">
           {/* Card 1: Account Info */}
-          <section className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-6 select-none flex items-center gap-2">
+          <section className="bg-white border border-border-custom p-5 rounded-premium sm:p-6 lg:col-span-2">
+            <h3 className="text-[13px] font-semibold text-primary mb-4 select-none flex items-center gap-2">
               <User className="h-4.5 w-4.5 text-secondary" />
               Personal details
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-secondary font-medium">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-secondary font-medium">
               <div className="flex flex-col gap-1">
                 <span>Full Name</span>
-                <span className="text-body font-semibold text-primary">{fullName}</span>
+                <span className="text-[15px] font-medium text-primary break-words">{fullName}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span>Email Address</span>
-                <span className="text-body font-semibold text-primary">{user?.email}</span>
+                <span className="text-[15px] font-medium text-primary break-words">{user?.email}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span>Membership status</span>
-                <span className="text-body font-semibold text-primary">Aurexiva Products Member</span>
+                <span className="text-[15px] font-medium text-primary break-words">Aurexiva Products Member</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span>Joined</span>
-                <span className="text-body font-semibold text-primary">{memberSince}</span>
+                <span className="text-[15px] font-medium text-primary break-words">{memberSince}</span>
               </div>
             </div>
           </section>
 
           {/* Card 2: Shipping Info */}
-          <section className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-primary select-none flex items-center gap-2">
+          <section className="bg-white border border-border-custom p-5 rounded-premium sm:p-6">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-[13px] font-semibold text-primary select-none flex items-center gap-2">
                 <MapPin className="h-4.5 w-4.5 text-secondary" />
                 Default Shipping Address
               </h3>
@@ -156,8 +126,8 @@ export const Profile: React.FC = () => {
           </section>
 
           {/* Card 3: Payment methods mockup */}
-          <section className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-6 select-none flex items-center gap-2">
+          <section className="bg-white border border-border-custom p-5 rounded-premium sm:p-6">
+            <h3 className="text-[13px] font-semibold text-primary mb-4 select-none flex items-center gap-2">
               <CreditCard className="h-4.5 w-4.5 text-secondary" />
               Saved Payment Methods
             </h3>
@@ -165,8 +135,7 @@ export const Profile: React.FC = () => {
               No saved payment methods yet. Payment details are collected securely at checkout.
             </p>
           </section>
-        </main>
-      </div>
+        </div>
 
       <Dialog open={isEditingAddress} onOpenChange={setIsEditingAddress}>
         <DialogContent className="rounded-premium">

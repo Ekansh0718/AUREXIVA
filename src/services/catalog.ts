@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase'
 import type { Category, Product } from '@/types'
+import { PAYMENT_TEST_PRODUCT_SLUG } from '@/utils/shipping'
 
 interface CategoryRow {
   id: string
@@ -58,7 +59,7 @@ export const fetchCategoriesWithCounts = async (): Promise<Category[]> => {
   const { data: products, error: productsError } = await supabase
     .from('products')
     .select('category_id')
-    .eq('is_active', true)
+    .eq('is_active', true).neq('slug', PAYMENT_TEST_PRODUCT_SLUG)
   if (productsError) throw productsError
 
   const counts = new Map<string, number>()
@@ -75,7 +76,7 @@ interface ProductFilters {
 }
 
 export const fetchProducts = async ({ categorySlug, search }: ProductFilters): Promise<Product[]> => {
-  let query = supabase.from('products').select(PRODUCT_SELECT).eq('is_active', true)
+  let query = supabase.from('products').select(PRODUCT_SELECT).eq('is_active', true).neq('slug', PAYMENT_TEST_PRODUCT_SLUG)
 
   if (categorySlug) {
     query = query.eq('categories.slug', categorySlug)
@@ -99,7 +100,7 @@ export const fetchBestSellers = async (limit = 5): Promise<Product[]> => {
   const { data, error } = await supabase
     .from('products')
     .select(PRODUCT_SELECT)
-    .eq('is_active', true)
+    .eq('is_active', true).neq('slug', PAYMENT_TEST_PRODUCT_SLUG)
     .eq('is_best_seller', true)
     .limit(limit)
 
@@ -112,7 +113,7 @@ export const fetchProductBySlug = async (slug: string): Promise<Product | null> 
     .from('products')
     .select(PRODUCT_SELECT)
     .eq('slug', slug)
-    .eq('is_active', true)
+    .eq('is_active', true).neq('slug', PAYMENT_TEST_PRODUCT_SLUG)
     .maybeSingle()
 
   if (error) throw error
@@ -123,7 +124,7 @@ export const fetchRelatedProducts = async (categoryId: string, excludeId: string
   const { data, error } = await supabase
     .from('products')
     .select(PRODUCT_SELECT)
-    .eq('is_active', true)
+    .eq('is_active', true).neq('slug', PAYMENT_TEST_PRODUCT_SLUG)
     .eq('category_id', categoryId)
     .neq('id', excludeId)
     .limit(limit)

@@ -22,7 +22,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           aria-invalid={Boolean(error)}
           className={cn(
-            'flex w-full border border-primary/20 bg-card px-4 py-3 text-[15px] transition-all duration-300 placeholder:text-secondary/50 focus:outline-none focus:border-primary focus:ring-2 focus:ring-sun disabled:cursor-not-allowed disabled:opacity-50 rounded-2xl',
+            'flex w-full h-11 border border-border-custom bg-card px-3.5 text-[15px] placeholder:text-secondary/60 hover:border-primary/40 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50 rounded-xl',
             error && 'border-error focus:border-error focus:ring-error/20',
             className
           )}

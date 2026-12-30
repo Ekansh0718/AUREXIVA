@@ -23,7 +23,7 @@ const checkoutSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   address: z.string().min(5, 'Address is required'),
   city: z.string().min(2, 'City is required'),
-  zip: z.string().min(5, 'ZIP Code must be at least 5 characters'),
+  zip: z.string().min(5, 'PIN code must be at least 5 characters'),
 })
 
 type CheckoutFields = z.infer<typeof checkoutSchema>
@@ -101,14 +101,14 @@ export const Checkout: React.FC = () => {
   if (isCartLoading || items.length === 0) return null
 
   return (
-    <Container className="py-12 sm:py-16 text-left">
-      <h1 className="text-h2 font-extrabold tracking-tighter text-primary mb-8 select-none">
+    <Container className="py-8 sm:py-10 text-left">
+      <h1 className="text-h1 font-semibold">
         Checkout
       </h1>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-3 gap-12 mt-8 items-start">
+      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-5 items-start">
         {/* Billing & Shipping Form */}
-        <div className="lg:col-span-2 flex flex-col gap-8">
+        <div className="lg:col-span-2 flex flex-col gap-3">
           {formError && (
             <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-2xl px-3.5 py-2.5">
               {formError}
@@ -116,8 +116,8 @@ export const Checkout: React.FC = () => {
           )}
 
           {/* Customer info */}
-          <section className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-6 select-none">
+          <section className="bg-white border border-border-custom p-5 sm:p-6 rounded-premium">
+            <h3 className="text-[13px] font-semibold text-primary mb-4">
               Contact Information
             </h3>
             <Input
@@ -131,21 +131,21 @@ export const Checkout: React.FC = () => {
           </section>
 
           {/* Shipping Address */}
-          <section className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-6 select-none">
+          <section className="bg-white border border-border-custom p-5 sm:p-6 rounded-premium">
+            <h3 className="text-[13px] font-semibold text-primary mb-4">
               Shipping Address
             </h3>
             <div className="flex flex-col gap-4">
               <Input
                 label="Full Name"
-                placeholder="John Doe"
+                placeholder="Full name"
                 error={errors.name?.message}
                 disabled={isBusy}
                 {...register('name')}
               />
               <Input
                 label="Street Address"
-                placeholder="100 Vercel Way"
+                placeholder="House no., street, area"
                 error={errors.address?.message}
                 disabled={isBusy}
                 {...register('address')}
@@ -153,14 +153,14 @@ export const Checkout: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
                   label="City"
-                  placeholder="San Francisco"
+                  placeholder="Patna"
                   error={errors.city?.message}
                   disabled={isBusy}
                   {...register('city')}
                 />
                 <Input
-                  label="ZIP Code"
-                  placeholder="94107"
+                  label="PIN code"
+                  placeholder="800001"
                   error={errors.zip?.message}
                   disabled={isBusy}
                   {...register('zip')}
@@ -170,8 +170,8 @@ export const Checkout: React.FC = () => {
           </section>
 
           {/* Payment Method */}
-          <section className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-6 select-none">
+          <section className="bg-white border border-border-custom p-5 sm:p-6 rounded-premium">
+            <h3 className="text-[13px] font-semibold text-primary mb-4">
               Payment Method
             </h3>
             <div className="flex flex-col gap-3">
@@ -232,8 +232,8 @@ export const Checkout: React.FC = () => {
         </div>
 
         {/* Order Summary Sidebar */}
-        <div className="bg-white border border-border-custom p-6 sm:p-8 rounded-premium hover:shadow-premium transition-all duration-300">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-6 select-none">
+        <div className="bg-white border border-border-custom p-5 sm:p-6 rounded-premium lg:sticky lg:top-20">
+          <h3 className="text-[13px] font-semibold text-primary mb-4">
             Order Review
           </h3>
           <div className="flex flex-col gap-4 pb-6 border-b border-border-custom/50">
@@ -241,7 +241,7 @@ export const Checkout: React.FC = () => {
               <div key={item.id} className="flex justify-between items-center text-xs text-secondary font-medium">
                 <div className="text-left">
                   <p className="font-semibold text-primary">{item.product.name}</p>
-                  <p className="text-[10px] text-secondary/70">
+                  <p className="text-[12px] text-secondary/70">
                     Qty {item.quantity}
                     {item.variant ? ` · Size ${item.variant}` : ''}
                     {item.color ? ` · Color ${item.color}` : ''}

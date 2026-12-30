@@ -44,7 +44,7 @@ export const ScanOrder: React.FC = () => {
   const advanceMissing = isWholesale && order?.paymentStatus !== 'success'
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-primary/70 p-0 backdrop-blur-md sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-primary/40 p-0 backdrop-blur-md sm:items-center sm:p-6">
       <motion.div
         role="dialog"
         aria-modal="true"
@@ -52,15 +52,15 @@ export const ScanOrder: React.FC = () => {
         initial={{ opacity: 0, y: 60, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-        className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[32px] bg-card text-left shadow-2xl sm:rounded-[32px]"
+        className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[20px] bg-card text-left shadow-2xl sm:rounded-[20px]"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 bg-sun px-6 pb-5 pt-6">
+        <div className="flex items-start justify-between gap-3 bg-tile px-6 pb-5 pt-6">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-secondary">
               <PackageCheck className="h-3.5 w-3.5" /> {isWholesale ? 'Bulk order' : 'Order'}
             </span>
-            <h1 className="mt-3 font-display text-[26px] font-extrabold leading-tight text-primary">
+            <h1 className="mt-3 font-display text-[20px] font-semibold leading-tight text-primary">
               {order ? order.shippingAddress.fullName : 'Scanned order'}
             </h1>
             {order?.businessName && (
@@ -95,11 +95,11 @@ export const ScanOrder: React.FC = () => {
             <div className="flex flex-col gap-5">
               {/* Collect cash */}
               <div className="flex items-center justify-between rounded-2xl bg-primary px-5 py-4 text-white">
-                <span className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide">
-                  <Wallet className="h-4 w-4 text-sun" />
+                <span className="flex items-center gap-2 text-[13px] font-semibold">
+                  <Wallet className="h-4 w-4 text-white" />
                   {advanceMissing ? 'Advance not paid' : collect > 0 ? 'Collect on delivery' : 'Prepaid'}
                 </span>
-                <span className="font-display text-[26px] font-extrabold text-sun">
+                <span className="font-display text-[20px] font-semibold text-white">
                   {advanceMissing ? '—' : collect > 0 ? formatPrice(collect) : '₹0'}
                 </span>
               </div>
@@ -126,7 +126,7 @@ export const ScanOrder: React.FC = () => {
 
               {/* Items */}
               <div>
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-secondary">
+                <p className="mb-2 text-[13px] font-semibold text-secondary">
                   {pieces} piece{pieces === 1 ? '' : 's'}
                 </p>
                 <ul className="divide-y divide-border-custom rounded-2xl border border-border-custom">
@@ -134,7 +134,7 @@ export const ScanOrder: React.FC = () => {
                     <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-3 text-[13px]">
                       <div className="min-w-0">
                         <p className="font-semibold text-primary">{item.productName}</p>
-                        <p className="text-[11px] text-secondary">
+                        <p className="text-[12px] text-secondary">
                           {[item.variant && `Size ${item.variant}`, item.color].filter(Boolean).join(' · ') || 'Standard'}
                         </p>
                       </div>
@@ -157,12 +157,12 @@ export const ScanOrder: React.FC = () => {
                   </div>
                 )}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span className="break-all font-mono text-[11px]">{order.id}</span>
+                  <span className="break-all font-mono text-[12px]">{order.id}</span>
                   <Badge variant={order.paymentStatus === 'success' ? 'success' : 'secondary'}>
                     {order.paymentStatus === 'success' ? 'Payment received' : 'Payment pending'}
                   </Badge>
                 </div>
-                <p className="text-[11px]">
+                <p className="text-[12px]">
                   Ordered{' '}
                   {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </p>
