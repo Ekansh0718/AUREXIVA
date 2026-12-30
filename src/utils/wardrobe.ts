@@ -31,16 +31,23 @@ export const toWardrobePieces = (products: Product[]): WardrobePiece[] => {
   })
 }
 
-/** Cut-out when there is one, otherwise the first product photo. */
+/** Busy photos redone on the plain tile colour. Shown full-bleed, unlike the rail's cut-outs. */
+const STUDIO: Record<string, string> = {
+  'streetwear-t-shirts': '/catalog/streetwear-t-shirts/studio.webp',
+}
+
+/** Cut-out when there is one, then a studio version, otherwise the first product photo. */
 export const productImage = (product: Pick<Product, 'slug' | 'image'>) =>
-  ART.has(product.slug) ? wardrobeImage(product.slug, 'front') : product.image
+  ART.has(product.slug) ? wardrobeImage(product.slug, 'front') : (STUDIO[product.slug] ?? product.image)
 
 /** Cut-out views first, then every product photo. */
 export const productGallery = (product: Product): string[] => {
   const art = ART.get(product.slug)
   const cutouts = art
     ? [wardrobeImage(product.slug, 'front'), ...(art.back ? [wardrobeImage(product.slug, 'back')] : [])]
-    : []
+    : STUDIO[product.slug]
+      ? [STUDIO[product.slug]]
+      : []
   return [...cutouts, ...(product.images.length > 0 ? product.images : [product.image])]
 }
 
