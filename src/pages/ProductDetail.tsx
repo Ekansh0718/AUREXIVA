@@ -64,7 +64,8 @@ export const ProductDetail: React.FC = () => {
   const sizes = product.variants
   const colors = product.colors
   const galleryImages = product.images.length > 0 ? product.images : [product.image]
-  const isNonReturnableCategory = product.categorySlug === 'footwear' || product.categorySlug === 'clothing'
+  // Return policy section 3: only electronics are eligible for return.
+  const isNonReturnableCategory = product.categorySlug !== 'electronics'
 
   const goToImage = (index: number) => {
     setActiveImageIndex((index + galleryImages.length) % galleryImages.length)
@@ -255,7 +256,7 @@ export const ProductDetail: React.FC = () => {
               </span>
               <span>
                 {isNonReturnableCategory
-                  ? 'Footwear and clothing are non-returnable.'
+                  ? `${product.category}: no returns unless damaged or defective.`
                   : '5-day hassle-free return policy.'}
               </span>
             </div>

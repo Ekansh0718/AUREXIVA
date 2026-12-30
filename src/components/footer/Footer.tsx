@@ -37,6 +37,7 @@ export const Footer: React.FC = () => {
     { label: 'Footwear', href: '/products?category=footwear' },
     { label: 'Clothing', href: '/products?category=clothing' },
     { label: 'Electronics', href: '/products?category=electronics' },
+    { label: 'Bags', href: '/products?category=bags' },
   ]
 
   const customerServiceLinks = [

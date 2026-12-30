@@ -27,6 +27,7 @@ export const Navbar: React.FC = () => {
     { name: 'Footwear', path: '/products?category=footwear' },
     { name: 'Clothing', path: '/products?category=clothing' },
     { name: 'Electronics', path: '/products?category=electronics' },
+    { name: 'Bags', path: '/products?category=bags' },
     { name: 'Bulk Order', path: '/bulk-order' },
     ...(profile?.is_admin ? [{ name: 'Admin Orders', path: '/admin/orders' }] : []),
   ]

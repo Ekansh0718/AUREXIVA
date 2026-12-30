@@ -86,8 +86,8 @@ export const Home: React.FC = () => {
             </Link>
           </div>
           {isLoadingCategories ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {[...Array(3)].map((_, i) => (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              {[...Array(4)].map((_, i) => (
                 <LoadingSkeleton key={i} className="aspect-[4/5] w-full rounded-premium" />
               ))}
             </div>
@@ -97,7 +97,7 @@ export const Home: React.FC = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '-100px' }}
-              className="grid grid-cols-1 gap-6 md:grid-cols-3"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4"
             >
               {categories.map((category) => (
                 <motion.div key={category.id} variants={fadeUp}>

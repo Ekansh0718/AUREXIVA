@@ -66,6 +66,7 @@ export const Products: React.FC = () => {
     footwear: 'bg-sky',
     clothing: 'bg-blush',
     electronics: 'bg-coral',
+    bags: 'bg-mint',
   }
   const bannerTone = TONES[categoryFilter] ?? 'bg-sun'
   const bannerTitle = categoryLabel ?? (searchFilter ? `“${searchFilter}”` : 'The catalog')

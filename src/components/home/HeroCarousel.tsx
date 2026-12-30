@@ -9,7 +9,7 @@ import { cn } from '@/utils/cn'
 
 // Clicking the stage steps through these, re-tinting the whole screen each time.
 // Colours are the same saturated fields as the category cards below.
-const CATEGORY_ORDER = ['clothing', 'electronics', 'footwear']
+const CATEGORY_ORDER = ['clothing', 'electronics', 'footwear', 'bags']
 
 interface Theme {
   color: string
@@ -32,6 +32,11 @@ const THEMES: Record<string, Theme> = {
     color: '#42B4F5',
     headline: ['Step out', 'Without trying'],
     copy: 'Comfortable pairs for every day, built to keep up from first step to last.',
+  },
+  bags: {
+    color: '#7EDDB4',
+    headline: ['Pack up', 'Without trying'],
+    copy: 'Backpacks, totes and handbags with room for the whole day.',
   },
 }
 const FALLBACK_THEME: Theme = {

@@ -14,6 +14,7 @@ const TONE_BY_CATEGORY: Record<string, { bg: string; tilt: string }> = {
   footwear: { bg: 'bg-sky', tilt: '-rotate-3' },
   clothing: { bg: 'bg-blush', tilt: 'rotate-2' },
   electronics: { bg: 'bg-coral', tilt: '-rotate-2' },
+  bags: { bg: 'bg-mint', tilt: 'rotate-3' },
 }
 
 export const CategoryCard: React.FC<CategoryCardProps> = ({ category, className }) => {
