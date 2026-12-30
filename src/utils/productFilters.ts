@@ -13,6 +13,7 @@ export interface ShopFilters {
 export type FacetKey = 'categories' | 'sizes' | 'colors' | 'price'
 
 export const SORTS = [
+  { value: 'featured', label: 'Featured' },
   { value: 'newest', label: 'Newest' },
   { value: 'price-asc', label: 'Lowest price' },
   { value: 'price-desc', label: 'Highest price' },
@@ -66,8 +67,34 @@ export const matchesFilters = (product: Product, f: ShopFilters, savedIds: strin
   )
 }
 
-/** Products arrive newest first, so "newest" keeps the order. */
+/** Hand-picked "Featured" order for Clothing: these come first, in this order. */
+const CLOTHING_FIRST = [
+  'striped-men-s-polo-t-shirt',
+  'pink-polo-shirt',
+  'black-long-sleeve-polo-shirt',
+  'avejo-men-polo-tshirt',
+  'jump-cuts-men-tshirt',
+  'fn3-men-s-half-zip-color-block-regularfit-t-shirt',
+]
+/** ...and these come last, in this order. */
+const CLOTHING_LAST = [
+  'men-s-long-sleeve-shirts',
+  'streetwear-t-shirts',
+  'chrome-hearts',
+  'adidas-jersey',
+  'short-sleeve-polo-shirts',
+]
+
+const clothingRank = ({ slug }: Product) => {
+  const first = CLOTHING_FIRST.indexOf(slug)
+  return first !== -1 ? first - CLOTHING_FIRST.length : CLOTHING_LAST.indexOf(slug) + 1
+}
+
+/** Products arrive newest first, so "newest" keeps the order, as does "featured" outside Clothing. */
 export const sortProducts = (products: Product[], sort: string) => {
+  if (sort === 'featured' && products.every((p) => p.categorySlug === 'clothing')) {
+    return [...products].sort((a, b) => clothingRank(a) - clothingRank(b))
+  }
   if (sort === 'price-asc') return [...products].sort((a, b) => a.price - b.price)
   if (sort === 'price-desc') return [...products].sort((a, b) => b.price - a.price)
   if (sort === 'name') return [...products].sort((a, b) => a.name.localeCompare(b.name))

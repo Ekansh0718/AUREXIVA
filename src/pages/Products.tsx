@@ -50,7 +50,7 @@ export const Products: React.FC = () => {
   const { data: products = [], isLoading, isError, refetch } = useProducts({})
 
   const sortParam = searchParams.get('sort')
-  const sort = SORTS.some((s) => s.value === sortParam) ? (sortParam as string) : 'newest'
+  const sort = SORTS.some((s) => s.value === sortParam) ? (sortParam as string) : 'featured'
   const searchText = searchParams.get('search') ?? ''
   const filters: ShopFilters = useMemo(
     () => ({
@@ -187,7 +187,7 @@ export const Products: React.FC = () => {
             <SlidersHorizontal className="h-4 w-4" />
             Filters{activeCount > 0 && ` (${activeCount})`}
           </button>
-          <Select value={sort} onValueChange={(value) => setParams({ sort: value === 'newest' ? null : value })}>
+          <Select value={sort} onValueChange={(value) => setParams({ sort: value === 'featured' ? null : value })}>
             <SelectTrigger
               aria-label="Sort by"
               className="min-w-0 flex-1 cursor-pointer rounded-full border-transparent bg-tile px-4 text-[13px] shadow-none data-[size=default]:h-10 lg:w-[176px] lg:flex-none"
