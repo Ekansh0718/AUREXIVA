@@ -33,6 +33,9 @@ interface CartContextValue {
   clearCart: () => Promise<void>
   subtotal: number
   totalCount: number
+  isDrawerOpen: boolean
+  setDrawerOpen: (open: boolean) => void
+  openDrawer: () => void
 }
 
 const CartContext = createContext<CartContextValue | undefined>(undefined)
@@ -41,6 +44,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const { user, isLoading: isAuthLoading } = useAuth()
   const [items, setItems] = useState<CartItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [isDrawerOpen, setDrawerOpen] = useState(false)
   const hasMergedForUser = useRef<string | null>(null)
 
   useEffect(() => {
@@ -150,7 +154,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return (
     <CartContext.Provider
-      value={{ items, isLoading, addItem, updateQuantity, removeItem, clearCart, subtotal, totalCount }}
+      value={{
+        items,
+        isLoading,
+        addItem,
+        updateQuantity,
+        removeItem,
+        clearCart,
+        subtotal,
+        totalCount,
+        isDrawerOpen,
+        setDrawerOpen,
+        openDrawer: () => setDrawerOpen(true),
+      }}
     >
       {children}
     </CartContext.Provider>

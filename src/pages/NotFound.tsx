@@ -5,18 +5,14 @@ import { PrimaryButton } from '@/components/ui/Button'
 
 export const NotFound: React.FC = () => {
   return (
-    <Container className="py-24 sm:py-32 text-center flex flex-col items-center gap-6 select-none">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-        404 Error
-      </span>
-      <h1 className="text-display font-medium tracking-tight text-primary leading-tight">
-        Page Not Found
-      </h1>
+    <Container className="py-20 sm:py-24 text-center flex flex-col items-center gap-3">
+      <img src="/wardrobe/essential-hoodie/front.webp" alt="" className="h-44 w-auto" />
+      <h1 className="text-display font-semibold leading-tight">Nothing on this hanger.</h1>
       <p className="text-body text-secondary max-w-md leading-relaxed">
-        The page you are looking for doesn't exist or has been moved to another location.
+        This page doesn't exist or has moved. The wardrobe is still open.
       </p>
       <Link to="/" className="mt-4">
-        <PrimaryButton>Return Home</PrimaryButton>
+        <PrimaryButton>Back to the wardrobe</PrimaryButton>
       </Link>
     </Container>
   )

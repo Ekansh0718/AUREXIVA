@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Boxes, Minus, Plus, Percent, Banknote, Trash2, PackageCheck } from 'lucide-react'
+import { Minus, Plus, Percent, Banknote, Trash2, PackageCheck } from 'lucide-react'
 import { Container } from '@/components/common/Container'
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton'
 import { Input } from '@/components/ui/Input'
+import { ProductThumb } from '@/components/product/ProductThumb'
 import { PrimaryButton } from '@/components/ui/Button'
 import { useAuth } from '@/context/AuthContext'
 import { useCategories, useProducts } from '@/hooks/useCatalog'
@@ -53,7 +54,7 @@ const lineKey = (productId: string, variant: string | null, color: string | null
   `${productId}|${variant ?? ''}|${color ?? ''}`
 
 const selectClass =
-  'h-10 rounded-full border border-primary/20 bg-card px-3 text-[13px] font-semibold text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-sun cursor-pointer'
+  'h-10 rounded-full border border-primary/20 bg-card px-3 text-[13px] font-semibold text-primary focus:border-primary focus:outline-none  cursor-pointer'
 
 /** One catalogue row: pick size / colour / quantity and add it to the order. */
 const ProductPicker: React.FC<{ product: Product; onAdd: (line: Omit<OrderLine, 'key'>) => void }> = ({
@@ -67,15 +68,13 @@ const ProductPicker: React.FC<{ product: Product; onAdd: (line: Omit<OrderLine, 
   const clamp = (n: number) => Math.max(0, Math.min(9999, Math.floor(n) || 0))
 
   return (
-    <div className="flex flex-col gap-4 rounded-premium border border-border-custom bg-card p-3 sm:flex-row sm:items-center">
-      <img
-        src={product.image}
-        alt={product.name}
-        loading="lazy"
-        className="h-24 w-24 shrink-0 rounded-[18px] object-cover"
+    <div className="grid grid-cols-[64px_1fr] items-center gap-x-4 gap-y-3 rounded-premium border border-border-custom bg-card p-3 sm:grid-cols-[64px_1fr_auto]">
+      <ProductThumb
+        product={product}
+        className="h-20 w-16 shrink-0"
       />
       <div className="min-w-0 flex-1">
-        <h3 className="font-display text-[18px] font-bold leading-tight text-primary line-clamp-1">{product.name}</h3>
+        <h3 className="font-display text-[15px] font-semibold leading-tight line-clamp-1">{product.name}</h3>
         <p className="mt-0.5 text-[13px] font-semibold text-secondary">
           {formatPrice(product.price)} <span className="font-normal">/ piece</span>
         </p>
@@ -123,7 +122,7 @@ const ProductPicker: React.FC<{ product: Product; onAdd: (line: Omit<OrderLine, 
               value={quantity}
               onChange={(e) => setQuantity(clamp(Number(e.target.value)))}
               aria-label={`Quantity for ${product.name}`}
-              className="w-12 bg-transparent text-center text-[14px] font-bold text-primary focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+              className="w-12 bg-transparent text-center text-[14px] font-semibold text-primary focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
             />
             <button
               type="button"
@@ -143,7 +142,7 @@ const ProductPicker: React.FC<{ product: Product; onAdd: (line: Omit<OrderLine, 
           onAdd({ product, variant: variant || null, color: color || null, quantity })
           setQuantity(0)
         }}
-        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[13px] font-bold text-white hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+        className="col-span-2 inline-flex h-10 items-center justify-center sm:col-span-1 gap-2 rounded-full bg-primary px-5 text-[13px] font-semibold text-white hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
       >
         <Plus className="h-4 w-4" />
         {product.inStock ? 'Add to order' : 'Sold out'}
@@ -255,42 +254,34 @@ export const BulkOrder: React.FC = () => {
   const isBusy = isSubmitting || isPaymentProcessing
 
   return (
-    <div className="flex flex-col gap-10 pb-28 text-left lg:pb-20">
+    <div className="flex flex-col gap-6 pb-28 text-left lg:pb-20">
       {/* Intro band */}
-      <section className="px-3 pt-4 sm:px-6">
-        <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[var(--radius-frame)] bg-sun px-6 py-12 sm:px-14 sm:py-16">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-primary">
-            <Boxes className="h-4 w-4" /> Wholesale
-          </span>
-          <h1 className="mt-5 max-w-3xl text-[44px] font-extrabold leading-[0.95] tracking-tighter text-primary sm:text-[72px]">
-            Order in bulk.
-            <br />
-            Pay half now.
-          </h1>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {[
-              { icon: PackageCheck, text: `Minimum ${WHOLESALE_MIN_PIECES} pieces per order` },
-              { icon: Percent, text: '50% advance, paid online' },
-              { icon: Banknote, text: '50% balance on delivery' },
-            ].map(({ icon: Icon, text }) => (
-              <span
-                key={text}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-[13px] font-bold text-white"
-              >
-                <Icon className="h-4 w-4 text-sun" />
-                {text}
-              </span>
-            ))}
+      <Container className="pt-6 sm:pt-8">
+        <div className="grid grid-cols-3 gap-3">
+          <div className="col-span-3 rounded-premium bg-primary p-5 text-white sm:p-6 lg:col-span-3">
+            <h1 className="text-h1 font-semibold">Order in bulk. Pay half now.</h1>
+            <p className="mt-1.5 text-[14px] text-white/70">The other half is due in cash when your order arrives.</p>
           </div>
+          {[
+            { icon: PackageCheck, value: `${WHOLESALE_MIN_PIECES} pieces`, text: 'minimum, any mix' },
+            { icon: Percent, value: '50%', text: 'advance, paid online' },
+            { icon: Banknote, value: '50%', text: 'cash on delivery' },
+          ].map(({ icon: Icon, value, text }) => (
+            <div key={text} className="rounded-premium border border-border-custom bg-card p-3 sm:p-4">
+              <Icon className="h-4 w-4 text-accent" />
+              <p className="mt-3 text-[15px] font-semibold sm:text-[17px]">{value}</p>
+              <p className="text-[12px] leading-snug text-secondary sm:text-[13px]">{text}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </Container>
 
       <Container>
-        <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_380px]">
-          <div className="flex min-w-0 flex-col gap-10">
+        <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="flex min-w-0 flex-col gap-8">
             {/* 1. Choose products */}
             <section>
-              <h2 className="text-[28px] font-extrabold tracking-tight text-primary">1. Choose products</h2>
+              <h2 className="text-h2 font-semibold text-primary">1. Choose products</h2>
               <p className="mt-1 text-[14px] text-secondary">
                 Same prices as retail. Mix products, sizes and colours freely — {WHOLESALE_MIN_PIECES} pieces in total.
               </p>
@@ -303,7 +294,7 @@ export const BulkOrder: React.FC = () => {
                       type="button"
                       onClick={() => setCategorySlug(c.slug)}
                       className={cn(
-                        'rounded-full border px-4 py-2 text-[13px] font-bold cursor-pointer',
+                        'rounded-full border px-4 py-2 text-[13px] font-semibold cursor-pointer',
                         categorySlug === c.slug
                           ? 'border-primary bg-primary text-white'
                           : 'border-primary/25 text-primary hover:border-primary'
@@ -319,7 +310,7 @@ export const BulkOrder: React.FC = () => {
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search products"
                   aria-label="Search products"
-                  className="ml-auto h-10 w-full rounded-full border border-primary/20 bg-card px-4 text-[14px] focus:border-primary focus:outline-none focus:ring-2 focus:ring-sun sm:w-56"
+                  className="ml-auto h-10 w-full rounded-full border border-primary/20 bg-card px-4 text-[14px] focus:border-primary focus:outline-none  sm:w-56"
                 />
               </div>
 
@@ -340,13 +331,13 @@ export const BulkOrder: React.FC = () => {
 
             {/* 2. Business & delivery details */}
             <section>
-              <h2 className="text-[28px] font-extrabold tracking-tight text-primary">2. Business & delivery</h2>
+              <h2 className="text-h2 font-semibold text-primary">2. Business & delivery</h2>
               {formError && (
                 <p className="mt-4 rounded-2xl border border-error/20 bg-error/5 px-3.5 py-2.5 text-xs font-medium text-error">
                   {formError}
                 </p>
               )}
-              <div className="mt-5 grid grid-cols-1 gap-4 rounded-premium border border-border-custom bg-card p-6 sm:grid-cols-2 sm:p-8">
+              <div className="mt-5 grid grid-cols-1 gap-4 rounded-premium border border-border-custom bg-card p-5 sm:grid-cols-2">
                 <Input
                   label="Business / Shop Name"
                   placeholder="Sharma Traders"
@@ -418,10 +409,10 @@ export const BulkOrder: React.FC = () => {
 
           {/* Order summary */}
           <aside id="bulk-summary" className="flex scroll-mt-24 flex-col gap-5 rounded-premium border border-border-custom bg-card p-6 lg:sticky lg:top-[92px]">
-            <h2 className="font-display text-[22px] font-extrabold text-primary">Your bulk order</h2>
+            <h2 className="font-display text-[22px] font-semibold text-primary">Your bulk order</h2>
 
             <div>
-              <div className="flex items-center justify-between text-[13px] font-bold text-primary">
+              <div className="flex items-center justify-between text-[13px] font-semibold text-primary">
                 <span>
                   {pieces} / {WHOLESALE_MIN_PIECES} pieces
                 </span>
@@ -429,7 +420,7 @@ export const BulkOrder: React.FC = () => {
                   {meetsMinimum ? 'Minimum met' : `Add ${remaining} more`}
                 </span>
               </div>
-              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-cream-deep">
+              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-tile">
                 <div
                   className={cn('h-full rounded-full transition-all duration-500', meetsMinimum ? 'bg-success' : 'bg-accent')}
                   style={{ width: `${progress}%` }}
@@ -438,8 +429,8 @@ export const BulkOrder: React.FC = () => {
             </div>
 
             {lines.length === 0 ? (
-              <p className="rounded-2xl bg-cream-deep px-4 py-6 text-center text-[13px] text-secondary">
-                Nothing added yet. Pick products on the left.
+              <p className="rounded-2xl bg-tile px-4 py-6 text-center text-[13px] text-secondary">
+                Nothing added yet. Add products to start.
               </p>
             ) : (
               <ul className="flex max-h-[320px] flex-col gap-3 overflow-y-auto pr-1">
@@ -447,7 +438,7 @@ export const BulkOrder: React.FC = () => {
                   <li key={line.key} className="flex items-start justify-between gap-3 text-[13px]">
                     <div className="min-w-0">
                       <p className="font-semibold text-primary line-clamp-1">{line.product.name}</p>
-                      <p className="text-[11px] text-secondary">
+                      <p className="text-[12px] text-secondary">
                         {[line.variant && `Size ${line.variant}`, line.color].filter(Boolean).join(' · ') || 'Standard'}
                       </p>
                       <div className="mt-1.5 inline-flex items-center rounded-full border border-primary/20">
@@ -465,7 +456,7 @@ export const BulkOrder: React.FC = () => {
                           value={line.quantity}
                           onChange={(e) => setLineQuantity(line.key, Number(e.target.value))}
                           aria-label={`Quantity of ${line.product.name}`}
-                          className="w-10 bg-transparent text-center text-[12px] font-bold focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                          className="w-10 bg-transparent text-center text-[12px] font-semibold focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
                         />
                         <button
                           type="button"
@@ -478,7 +469,7 @@ export const BulkOrder: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-2">
-                      <span className="font-bold text-primary">{formatPrice(line.product.price * line.quantity)}</span>
+                      <span className="font-semibold text-primary">{formatPrice(line.product.price * line.quantity)}</span>
                       <button
                         type="button"
                         aria-label={`Remove ${line.product.name}`}
@@ -502,14 +493,14 @@ export const BulkOrder: React.FC = () => {
                 <span>Shipping</span>
                 <span className="text-primary">{lines.length === 0 ? '—' : shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
               </div>
-              <div className="flex justify-between text-[15px] font-bold text-primary">
+              <div className="flex justify-between text-[15px] font-semibold text-primary">
                 <span>Order total</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 rounded-2xl bg-sun p-4 text-primary">
-              <div className="flex justify-between text-[15px] font-extrabold">
+            <div className="flex flex-col gap-2 rounded-2xl bg-tile p-4 text-primary">
+              <div className="flex justify-between text-[15px] font-semibold">
                 <span>Pay now (50%)</span>
                 <span>{formatPrice(advance)}</span>
               </div>
@@ -523,7 +514,7 @@ export const BulkOrder: React.FC = () => {
               {meetsMinimum ? `Pay ${formatPrice(advance)} advance` : `Add ${remaining} more piece${remaining === 1 ? '' : 's'}`}
             </PrimaryButton>
             {meetsMinimum ? (
-              <p className="text-center text-[11px] text-secondary">
+              <p className="text-center text-[12px] text-secondary">
                 Your order is confirmed once the 50% advance is paid.
               </p>
             ) : (
@@ -537,19 +528,19 @@ export const BulkOrder: React.FC = () => {
 
       {/* Mobile: the summary sits below the form, so keep the running total in reach */}
       {pieces > 0 && (
-        <div className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-full bg-primary py-2 pl-5 pr-2 text-white shadow-[0_18px_40px_-14px_rgba(22,19,14,0.6)] lg:hidden">
+        <div className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-full bg-primary py-2 pl-5 pr-2 text-white shadow-premium-hover lg:hidden">
           <div className="min-w-0 leading-tight">
-            <p className="text-[13px] font-bold">
+            <p className="text-[13px] font-semibold">
               {pieces} / {WHOLESALE_MIN_PIECES} pieces
             </p>
-            <p className="truncate text-[11px] text-white/65">
+            <p className="truncate text-[12px] text-white/65">
               {meetsMinimum ? `Pay ${formatPrice(advance)} now` : `Add ${remaining} more to continue`}
             </p>
           </div>
           <button
             type="button"
             onClick={() => document.getElementById('bulk-summary')?.scrollIntoView({ behavior: 'smooth' })}
-            className="h-10 shrink-0 rounded-full bg-sun px-5 text-[13px] font-bold text-primary cursor-pointer"
+            className="h-10 shrink-0 rounded-full bg-tile px-5 text-[13px] font-semibold text-primary cursor-pointer"
           >
             View order
           </button>

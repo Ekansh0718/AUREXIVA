@@ -5,10 +5,10 @@ import { SectionTitle } from '@/components/common/SectionTitle'
 
 export const TermsOfService: React.FC = () => {
   return (
-    <Container className="py-12 sm:py-16 text-left max-w-3xl">
+    <Container className="py-8 sm:py-10 text-left max-w-3xl">
       <SectionTitle title="Terms of Service" subtitle="Last updated: July 30, 2026" />
 
-      <div className="mt-8 flex flex-col gap-8 text-sm text-secondary leading-relaxed [&_h2]:text-body [&_h2]:font-semibold [&_h2]:text-primary [&_h2]:mb-2">
+      <div className="mt-6 flex flex-col divide-y divide-border-custom rounded-premium border border-border-custom bg-card px-5 sm:px-7 [&>section]:py-5 text-[14px] text-secondary leading-relaxed [&_h2]:text-body [&_h2]:font-semibold [&_h2]:text-primary [&_h2]:mb-1.5">
         <section>
           <h2>1. Acceptance of terms</h2>
           <p>

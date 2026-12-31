@@ -3,14 +3,14 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Container } from '@/components/common/Container'
+import { AuthShell, authLink, FormError } from '@/components/auth/AuthShell'
 import { Input } from '@/components/ui/Input'
 import { PrimaryButton } from '@/components/ui/Button'
 import { supabase } from '@/lib/supabase'
 
 const loginSchema = z.object({
-  email: z.string().min(1, 'Email is required').email('Invalid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
+  email: z.string().min(1, 'Enter your email address').email('Enter a valid email address'),
+  password: z.string().min(1, 'Enter your password'),
 })
 
 type LoginFields = z.infer<typeof loginSchema>
@@ -48,61 +48,43 @@ export const Login: React.FC = () => {
   }
 
   return (
-    <Container className="py-16 sm:py-20 flex justify-center text-left">
-      <div className="w-full max-w-md border-2 border-primary bg-card p-8 sm:p-10 rounded-[32px] shadow-[8px_8px_0_0_var(--color-sun)] transition-all duration-300">
-        <div className="flex flex-col gap-2 mb-8">
-          <h1 className="text-h3 font-medium tracking-tight text-primary">Sign In</h1>
-          <p className="text-xs text-secondary">
-            Enter your credentials to access your account.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
-          {formError && (
-            <p className="text-xs text-error font-medium bg-error/5 border border-error/20 rounded-2xl px-3.5 py-2.5">
-              {formError}
-            </p>
-          )}
-
+    <AuthShell
+      title="Welcome back"
+      description="Sign in to track your orders and check out faster."
+      footer={
+        <>
+          New to Aurexiva? <Link to="/register" className={authLink}>Create an account</Link>
+        </>
+      }
+    >
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+          <FormError message={formError} />
           <Input
-            label="Email Address"
+            label="Email address"
             type="email"
+            autoComplete="email"
             placeholder="name@example.com"
             error={errors.email?.message}
             disabled={isSubmitting}
             {...register('email')}
           />
-
-          <div className="flex flex-col gap-1">
-            <div className="flex justify-between items-center mb-1 select-none">
-              <span className="text-xs font-semibold tracking-wider text-primary uppercase">
-                Password
-              </span>
-              <Link to="/forgot-password" className="text-xs text-secondary/80 hover:text-primary transition-colors">
+          <Input
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            labelAction={
+              <Link to="/forgot-password" className="text-[13px] text-secondary hover:text-primary">
                 Forgot password?
               </Link>
-            </div>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              error={errors.password?.message}
-              disabled={isSubmitting}
-              {...register('password')}
-            />
-          </div>
-
-          <PrimaryButton type="submit" isLoading={isSubmitting} className="w-full mt-2">
-            Continue
+            }
+            error={errors.password?.message}
+            disabled={isSubmitting}
+            {...register('password')}
+          />
+          <PrimaryButton type="submit" size="lg" isLoading={isSubmitting} className="mt-1 w-full">
+            Sign in
           </PrimaryButton>
         </form>
-
-        <p className="mt-6 text-center text-xs text-secondary font-medium">
-          New to Aurexiva Products?{' '}
-          <Link to="/register" className="text-primary hover:text-accent font-semibold underline transition-colors">
-            Create account
-          </Link>
-        </p>
-      </div>
-    </Container>
+    </AuthShell>
   )
 }

@@ -13,7 +13,7 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
   return (
     <div
       className={cn(
-        'animate-pulse-slow bg-border-custom/60',
+        'animate-pulse-slow bg-tile',
         variant === 'circle' && 'rounded-full',
         variant === 'rectangle' && 'rounded-2xl',
         variant === 'text' && 'h-4 w-3/4 rounded-2xl',

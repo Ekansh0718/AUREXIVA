@@ -56,132 +56,94 @@ export const Footer: React.FC = () => {
     { label: 'YouTube', href: 'https://youtube.com', icon: Youtube },
   ]
 
+  const columns = [
+    { title: 'Shop', links: shopLinks },
+    { title: 'Help', links: customerServiceLinks },
+  ]
+
   return (
-    <footer className="px-3 pb-3 sm:px-6 sm:pb-6">
-      <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[var(--radius-frame)] bg-primary pt-[72px] text-left text-white">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 pb-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-12">
-            {/* Brand */}
-            <div className="flex flex-col gap-6">
-              <div>
-                <Link to="/">
-                  <AurexivaLogo iconClassName="h-10" textClassName="text-[17px]" />
-                </Link>
-                <p className="mt-5 max-w-xs font-display text-[26px] font-bold leading-tight text-white">
-                  Everything you need. All in one place.
-                </p>
-                <address className="mt-4 text-[14px] not-italic leading-relaxed text-white/50">
-                  Chainpur Mobarakpur, Siwan, Bihar 841203
-                  <br />
-                  GSTIN: 10ABFCA8055J1ZS
-                </address>
-              </div>
-              <div className="flex items-center gap-2">
-                {socials.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white/80 hover:border-sun hover:bg-sun hover:text-primary"
-                    aria-label={label}
-                  >
-                    <Icon className="h-[18px] w-[18px]" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Shop */}
-            <div className="flex flex-col gap-5">
-              <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-sun">Shop</span>
-              <ul className="flex flex-col gap-1 lg:gap-3">
-                {shopLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      className="inline-block py-1.5 text-[17px] font-medium text-white/75 hover:text-white hover:underline hover:underline-offset-4 lg:py-0"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Customer service */}
-            <div className="flex flex-col gap-5">
-              <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-sun">Customer Service</span>
-              <ul className="flex flex-col gap-1 lg:gap-3">
-                {customerServiceLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.href}
-                      className="inline-block py-1.5 text-[17px] font-medium text-white/75 hover:text-white hover:underline hover:underline-offset-4 lg:py-0"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Newsletter */}
-            <div className="flex flex-col gap-4">
-              <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-sun">Newsletter</span>
-              <p className="max-w-sm text-[16px] leading-relaxed text-white/70">
-                Subscribe to get updates on new arrivals and offers.
-              </p>
-              {status === 'success' ? (
-                <p className="mt-2 flex items-center gap-2 text-[15px] text-white">
-                  <Check className="h-4 w-4 text-sun" /> You're subscribed — thank you.
-                </p>
-              ) : (
-                <form onSubmit={handleSubscribe} className="mt-2 flex w-full items-center rounded-full bg-white/10 p-1.5 pl-5 focus-within:bg-white/15">
-                  <input
-                    type="email"
-                    placeholder="Enter your email"
-                    required
-                    disabled={status === 'submitting'}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border-none bg-transparent text-[16px] text-white outline-none placeholder:text-white/40 disabled:opacity-60"
-                  />
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun text-primary hover:bg-white cursor-pointer disabled:opacity-60"
-                    aria-label="Submit"
-                  >
-                    <ArrowRight className="h-[18px] w-[18px]" />
-                  </button>
-                </form>
-              )}
-              {status === 'error' && <p className="text-[13px] text-error">{errorMessage}</p>}
-            </div>
+    <footer className="mt-auto border-t border-border-custom bg-tile text-left">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-[1.5fr_1fr_1.2fr_1.6fr]">
+        <div className="col-span-2 lg:col-span-1">
+          <Link to="/" aria-label="Aurexiva home">
+            <AurexivaLogo />
+          </Link>
+          <address className="mt-3 text-[13px] not-italic leading-relaxed text-secondary">
+            Chainpur Mobarakpur, Siwan, Bihar 841203
+            <br />
+            GSTIN 10ABFCA8055J1ZS
+          </address>
+          <div className="-ml-2.5 mt-2 flex">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="grid h-10 w-10 place-items-center rounded-full text-secondary hover:bg-border-custom hover:text-primary"
+              >
+                <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} />
+              </a>
+            ))}
           </div>
-        </Container>
-
-        {/* Oversized wordmark */}
-        <div className="select-none overflow-hidden border-t border-white/10 pt-6 text-center" aria-hidden>
-          <span className="block font-display text-[19vw] font-extrabold uppercase leading-[0.8] tracking-tighter text-white/[0.08] sm:text-[15vw] xl:text-[200px]">
-            Aurexiva
-          </span>
         </div>
 
-        <Container>
-          <div className="flex flex-col items-center justify-between gap-4 pb-8 pt-6 text-[14px] text-white/55 md:flex-row">
-            <div className="flex flex-col items-center gap-3 md:flex-row md:gap-8">
-              <span>© {currentYear} AUREXIVA PRODUCT PRIVATE LIMITED. All rights reserved.</span>
-              <div className="flex gap-6">
-                <Link to="/policies/privacy" className="inline-block py-2 hover:text-white">Privacy Policy</Link>
-                <Link to="/policies/terms" className="inline-block py-2 hover:text-white">Terms of Service</Link>
-              </div>
-            </div>
-            <span className="select-none text-[13px] text-white/45">Secure checkout on every order</span>
+        {columns.map((column) => (
+          <nav key={column.title} aria-label={column.title}>
+            <p className="mb-2 text-[13px] font-semibold">{column.title}</p>
+            <ul>
+              {column.links.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.href} className="inline-block py-1 text-[13px] text-secondary hover:text-primary">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+
+        <div className="col-span-2 lg:col-span-1">
+          <p className="mb-2 text-[13px] font-semibold">New arrivals by email</p>
+          {status === 'success' ? (
+            <p className="flex items-center gap-2 text-[13px]">
+              <Check className="h-4 w-4 text-success" /> You're subscribed. Thank you.
+            </p>
+          ) : (
+            <form onSubmit={handleSubscribe} className="flex max-w-sm items-center rounded-full border border-border-custom bg-card p-1 pl-4 focus-within:border-primary">
+              <input
+                type="email"
+                placeholder="Your email"
+                aria-label="Email address"
+                required
+                disabled={status === 'submitting'}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-secondary disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                aria-label="Subscribe"
+                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-white hover:opacity-80 disabled:opacity-60"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+          )}
+          {status === 'error' && <p className="mt-2 text-[13px] text-error">{errorMessage}</p>}
+        </div>
+      </Container>
+      <Container>
+        <div className="flex flex-col gap-2 border-t border-[#dddce2] py-4 text-[12px] text-secondary sm:flex-row sm:items-center sm:justify-between">
+          <span>© {currentYear} Aurexiva Product Private Limited</span>
+          <div className="flex gap-5">
+            <Link to="/policies/privacy" className="py-1 hover:text-primary">Privacy</Link>
+            <Link to="/policies/terms" className="py-1 hover:text-primary">Terms</Link>
           </div>
-        </Container>
-      </div>
+        </div>
+      </Container>
     </footer>
   )
 }

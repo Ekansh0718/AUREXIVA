@@ -21,7 +21,7 @@ export const OrderConfirmation: React.FC = () => {
 
   if (isLoading) {
     return (
-      <Container className="py-16 sm:py-24 flex justify-center">
+      <Container className="py-10 sm:py-16 flex justify-center">
         <LoadingSkeleton className="h-64 w-full max-w-lg rounded-premium" />
       </Container>
     )
@@ -31,7 +31,7 @@ export const OrderConfirmation: React.FC = () => {
     return (
       <Container className="py-24 text-center">
         <h2 className="text-h2 font-medium text-primary">Order Not Found</h2>
-        <Link to="/orders" className="mt-6 inline-flex text-xs font-bold uppercase tracking-wider text-primary underline">
+        <Link to="/orders" className="mt-6 inline-flex text-[13px] font-semibold text-primary underline">
           View Order History
         </Link>
       </Container>
@@ -42,11 +42,11 @@ export const OrderConfirmation: React.FC = () => {
   const isCod = !isWholesale && order.paymentMethod === 'cod'
 
   return (
-    <Container className="py-16 sm:py-24 flex justify-center text-left">
-      <div className="w-full max-w-lg border border-border-custom bg-white rounded-premium p-8 sm:p-10 flex flex-col gap-6">
+    <Container className="py-10 sm:py-16 flex justify-center text-left">
+      <div className="w-full max-w-lg border border-border-custom bg-white rounded-premium p-5 sm:p-8 flex flex-col gap-6">
         <div className="flex flex-col items-center text-center gap-3">
           <CheckCircle2 className="h-12 w-12 text-success" />
-          <h1 className="text-h2 font-medium tracking-tight text-primary">Order Confirmed</h1>
+          <h1 className="text-h2 font-semibold text-primary">Order Confirmed</h1>
           <p className="text-sm text-secondary">
             {isWholesale
               ? 'Thank you — your bulk order is placed and the 50% advance is received. Pay the balance in cash on delivery.'
@@ -86,7 +86,7 @@ export const OrderConfirmation: React.FC = () => {
             <div key={item.id} className="flex justify-between items-center text-xs text-secondary font-medium">
               <div>
                 <p className="font-semibold text-primary">{item.productName}</p>
-                <p className="text-[10px] text-secondary/70">
+                <p className="text-[12px] text-secondary/70">
                   Qty {item.quantity}
                   {item.variant ? ` · Size ${item.variant}` : ''}
                   {item.color ? ` · Color ${item.color}` : ''}
@@ -100,7 +100,7 @@ export const OrderConfirmation: React.FC = () => {
             <span>{formatPrice(order.total)}</span>
           </div>
           {isWholesale && (
-            <div className="flex flex-col gap-1.5 rounded-2xl bg-sun p-4 text-xs font-semibold text-primary">
+            <div className="flex flex-col gap-1.5 rounded-2xl bg-tile p-4 text-xs font-semibold text-primary">
               <div className="flex justify-between">
                 <span>Advance paid (50%)</span>
                 <span>{formatPrice(order.advanceAmount ?? 0)}</span>

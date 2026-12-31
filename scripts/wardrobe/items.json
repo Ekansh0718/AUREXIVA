@@ -1,0 +1,354 @@
+[
+ {
+  "slug": "striped-men-s-polo-t-shirt",
+  "front": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.53%20AM%20(2).jpeg",
+   "crop": [0, 0.03, 1, 0.93]
+  },
+  "side": {
+   "shirt": {
+    "body": [240, 240, 232],
+    "collar": [32, 37, 78],
+    "stripes": [52, 54, 74],
+    "band": [32, 37, 78],
+    "print": [278, 330, 1],
+    "half": 0.36,
+    "slim": 0.86,
+    "reach": 70,
+    "sheen": 16
+   }
+  }
+ },
+ {
+  "slug": "miraggio-bella-shoulder-bag",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/miraggio-bella-shoulder-bag/3.webp",
+   "mode": "thin",
+   "trim": 0.018
+  },
+  "scale": 0.66,
+  "side": {
+   "turn": 0.5,
+   "near": "left"
+  }
+ },
+ {
+  "slug": "fn3-men-s-half-zip-color-block-regularfit-t-shirt",
+  "front": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.49%20AM%20(4)%20-%20Copy.jpeg",
+   "crop": [0, 0.19375, 1, 0.75],
+   "mode": "poly",
+   "poly": [
+    [0.375, 0.0632],
+    [0.4531, 0.0721],
+    [0.5547, 0.0721],
+    [0.6297, 0.0645],
+    [0.6562, 0.0986],
+    [0.7344, 0.1239],
+    [0.8047, 0.177],
+    [0.8672, 0.2402],
+    [0.9031, 0.2933],
+    [0.9453, 0.3666],
+    [0.9969, 0.4488],
+    [0.8516, 0.5373],
+    [0.8578, 0.6321],
+    [0.8641, 0.8091],
+    [0.8656, 0.9545],
+    [0.5156, 0.9583],
+    [0.1453, 0.9545],
+    [0.1453, 0.7838],
+    [0.1531, 0.6321],
+    [0.1672, 0.5259],
+    [0.0781, 0.4956],
+    [0.0031, 0.4526],
+    [0.0469, 0.3856],
+    [0.1062, 0.2908],
+    [0.1562, 0.2086],
+    [0.2188, 0.1454],
+    [0.2812, 0.1138],
+    [0.3469, 0.0986]
+   ]
+  },
+  "back": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.49%20AM%20(5).jpeg",
+   "crop": [0, 0.19375, 1, 0.75],
+   "mode": "poly",
+   "poly": [
+    [0.3984, 0.129],
+    [0.6016, 0.129],
+    [0.6406, 0.1517],
+    [0.6953, 0.1833],
+    [0.7812, 0.2276],
+    [0.8594, 0.2971],
+    [0.9297, 0.4046],
+    [0.9797, 0.4994],
+    [0.8328, 0.579],
+    [0.8391, 0.708],
+    [0.825, 0.8344],
+    [0.7891, 0.9267],
+    [0.7344, 0.9128],
+    [0.6719, 0.8976],
+    [0.6016, 0.9204],
+    [0.5312, 0.9128],
+    [0.4609, 0.9001],
+    [0.4297, 0.9204],
+    [0.375, 0.9166],
+    [0.3203, 0.9039],
+    [0.2656, 0.9254],
+    [0.2062, 0.9267],
+    [0.1719, 0.8217],
+    [0.1594, 0.708],
+    [0.1672, 0.6195],
+    [0.1797, 0.5714],
+    [0.1016, 0.531],
+    [0.0203, 0.4994],
+    [0.0625, 0.4298],
+    [0.125, 0.3477],
+    [0.1875, 0.2655],
+    [0.25, 0.2086],
+    [0.3281, 0.177],
+    [0.3672, 0.1492]
+   ]
+  },
+  "side": {
+   "shirt": {
+    "body": [20, 24, 66],
+    "collar": [226, 228, 232],
+    "yoke": [232, 234, 238],
+    "bars": [222, 242, 262],
+    "bar": [20, 24, 66],
+    "sheen": 18
+   }
+  }
+ },
+ {
+  "slug": "aethon-ridge-backpack",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/aethon-ridge-backpack/1.webp"
+  },
+  "back": {
+   "src": "/catalog/aethon-ridge-backpack/3.webp"
+  },
+  "scale": 0.74,
+  "side": {
+   "turn": 0.68,
+   "near": "left",
+   "src": "/catalog/aethon-ridge-backpack/2.webp"
+  }
+ },
+ {
+  "slug": "pink-polo-shirt",
+  "front": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.52%20AM%20(4).jpeg",
+   "crop": [0, 0.2, 1, 0.68]
+  },
+  "side": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.52%20AM%20(5).jpeg",
+   "crop": [0, 0.2, 1, 0.68]
+  }
+ },
+ {
+  "slug": "black-long-sleeve-polo-shirt",
+  "front": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.54%20AM%20(5).jpeg",
+   "crop": [0, 0.2, 1, 0.75]
+  },
+  "back": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.55%20AM%20(1).jpeg",
+   "crop": [0, 0.2, 1, 0.75]
+  },
+  "side": {
+   "shirt": {
+    "body": [42, 42, 43],
+    "collar": [204, 196, 170],
+    "long": 1,
+    "slim": 0.92,
+    "sheen": 62
+   }
+  }
+ },
+ {
+  "slug": "red-lemon-bange-panther-backpack",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/red-lemon-bange-panther-backpack/1.webp",
+   "grip": [0.353, 0.034]
+  },
+  "back": {
+   "src": "/catalog/red-lemon-bange-panther-backpack/2.webp",
+   "grip": [0.48, 0.103]
+  },
+  "scale": 0.78,
+  "side": {
+   "turn": 0.74,
+   "near": "left",
+   "grip": [0.359, 0.034]
+  }
+ },
+ {
+  "slug": "jump-cuts-men-tshirt",
+  "front": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.51%20AM%20(2).jpeg",
+   "crop": [0, 0.275, 1, 0.7875],
+   "mode": "poly",
+   "poly": [
+    [0.3984, 0.037],
+    [0.4453, 0.0562],
+    [0.5469, 0.0562],
+    [0.6016, 0.037],
+    [0.625, 0.0617],
+    [0.75, 0.0892],
+    [0.8594, 0.1509],
+    [0.9219, 0.2469],
+    [0.9922, 0.3594],
+    [0.8406, 0.4678],
+    [0.8047, 0.4499],
+    [0.8078, 0.5761],
+    [0.8094, 0.7682],
+    [0.8078, 0.8985],
+    [0.5156, 0.9108],
+    [0.2016, 0.8985],
+    [0.1906, 0.7682],
+    [0.1875, 0.5761],
+    [0.1984, 0.4499],
+    [0.175, 0.4678],
+    [0.0125, 0.3594],
+    [0.0703, 0.2675],
+    [0.1406, 0.1783],
+    [0.2109, 0.1235],
+    [0.2812, 0.0823],
+    [0.375, 0.0617]
+   ]
+  },
+  "side": {
+   "shirt": {
+    "body": [243, 243, 243],
+    "collar": [27, 31, 74],
+    "yoke": [27, 31, 74],
+    "piping": [244, 244, 244],
+    "crew": 1,
+    "print": [105, 235, 1],
+    "half": 0.33,
+    "slim": 0.95,
+    "reach": 44,
+    "sheen": 16
+   }
+  }
+ },
+ {
+  "slug": "inovera-faux-leather-handbag-combo",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/inovera-faux-leather-handbag-combo/2.webp"
+  },
+  "scale": 0.76,
+  "side": {
+   "turn": 0.64,
+   "near": "left"
+  }
+ },
+ {
+  "slug": "avejo-men-polo-tshirt",
+  "front": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.51%20AM%20(4).jpeg",
+   "crop": [0, 0.27, 1, 0.71],
+   "mode": "net"
+  },
+  "back": {
+   "src": "https://zgilyhcsosvomeqjulpp.supabase.co/storage/v1/object/public/product-images/Clothing/WhatsApp%20Image%202026-07-11%20at%2011.49.52%20AM%20(3).jpeg",
+   "crop": [0, 0.27, 1, 0.71],
+   "mode": "net"
+  },
+  "side": {
+   "shirt": {
+    "body": [244, 244, 245],
+    "collar": [28, 86, 62],
+    "collar_line": [240, 240, 240],
+    "tips": [7, 15],
+    "tip": [28, 86, 62],
+    "print": [200, 330, 1],
+    "mid": 0.44,
+    "half": 0.4,
+    "slim": 0.95,
+    "reach": 46
+   }
+  }
+ },
+ {
+  "slug": "tommy-hilfiger-joshua-laptop-backpack",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/tommy-hilfiger-joshua-laptop-backpack/1.webp",
+   "grip": [0.484, 0.071]
+  },
+  "back": {
+   "src": "/catalog/tommy-hilfiger-joshua-laptop-backpack/2.webp",
+   "grip": [0.517, 0.07]
+  },
+  "scale": 0.76,
+  "side": {
+   "turn": 0.74,
+   "near": "left",
+   "grip": [0.508, 0.083]
+  }
+ },
+ {
+  "slug": "essential-hoodie",
+  "front": {
+   "src": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop",
+   "crop": [0.19, 0.05, 0.93, 0.95],
+   "mode": "net"
+  },
+  "side": {
+   "shirt": {
+    "body": [240, 236, 242],
+    "collar": [238, 235, 240],
+    "long": 1,
+    "crew": 1,
+    "ribhem": 1
+   }
+  }
+ },
+ {
+  "slug": "uppercase-omega-02-pro-messenger-bag",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/uppercase-omega-02-pro-messenger-bag/2.webp"
+  },
+  "scale": 0.6,
+  "side": {
+   "turn": 0.6,
+   "near": "left"
+  }
+ },
+ {
+  "slug": "fur-jaden-anti-theft-number-lock-backpack",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/fur-jaden-anti-theft-number-lock-backpack/1.webp",
+   "grip": [0.466, 0.004]
+  },
+  "scale": 0.76,
+  "side": {
+   "turn": 0.74,
+   "near": "right",
+   "grip": [0.461, 0.007]
+  }
+ },
+ {
+  "slug": "arctic-hunter-premium-laptop-backpack",
+  "hang": "hook",
+  "front": {
+   "src": "/catalog/arctic-hunter-premium-laptop-backpack/1.webp",
+   "grip": [0.41, 0.072]
+  },
+  "scale": 0.76,
+  "side": {
+   "turn": 0.74,
+   "near": "left",
+   "grip": [0.42, 0.078]
+  }
+ }
+]
